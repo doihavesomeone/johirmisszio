@@ -21,7 +21,7 @@ import JoHirFolyoirat from "./pages/johirf/JoHirFolyoirat";
 import UdvozloUzenet from "./pages/rolunk/UdvozloUzenet";
 import MagyarJHM from "./pages/rolunk/MagyarJHM";
 import KikVagyunk from "./pages/rolunk/KikVagyunk";
-import Evangelium from "./pages/rolunk/Evangelium";
+import Hitvallas from "./pages/rolunk/Hitvallas";
 import ParkOckSooLelkesz from "./pages/rolunk/ParkOckSooLelkesz";
 import GraciasKorus from "./pages/gracias_korus/GraciasKorus";
 import IYF from "./pages/iyf/IYF";
@@ -85,7 +85,7 @@ function App() {
               <Route path={"/rolunk/udvozlouzenet"} exact component={UdvozloUzenet} />
               <Route path={"/rolunk/magyarjhm"} exact component={MagyarJHM} />
               <Route path={"/rolunk/kikvagyunk"} exact component={KikVagyunk} />
-              <Route path={"/rolunk/evangelium"} exact component={Evangelium} />
+              <Route path={"/rolunk/hitvallas"} exact component={Hitvallas} />
               <Route path={"/rolunk/parkocksoo"} exact component={ParkOckSooLelkesz} />
 
               <Route path={"/graciaskorus"} exact component={GraciasKorus}/>
@@ -136,7 +136,7 @@ function LowerHeader() {
         <Link to={"/rolunk/udvozlouzenet"}>Üdvözlő üzenet</Link>
         <Link to={"/rolunk/magyarjhm"}>A Magyar Jó Hír Misszió</Link>
         <Link to={"/rolunk/kikvagyunk"}>Kik vagyunk</Link>
-        <Link to={"/rolunk/evangelium"}>Az Evangélium</Link>
+        <Link to={"/rolunk/hitvallas"}>Hitvallás</Link>
         <Link to={"/rolunk/parkocksoo"}>Park Ock Soo lelkész</Link>
       </DropdownLink>
       <DropdownLink text={"Prédikációk"}>
