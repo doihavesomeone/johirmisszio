@@ -12,11 +12,9 @@ export default function Kapcsolat() {
 
       <div className={"contactbox"}>
         <iframe
-          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2693.9143952073914!2d19.11080431594233!3d47.53052960
-        122251!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4741db7404e25a97%3A0x24479a2baf4d744b!2sBudapesti%20
-        Evang%C3%A9liumi%20Baptista%20Gy%C3%BClekezet!5e0!3m2!1shu!2shu!4v1628354430589!5m2!1shu!2shu"
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2693.9143952073914!2d19.11080431594233!3d47.53052960122251!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4741db7404e25a97%3A0x24479a2baf4d744b!2sBudapesti%20Evang%C3%A9liumi%20Baptista%20Gy%C3%BClekezet!5e0!3m2!1shu!2shu!4v1628354430589!5m2!1shu!2shu"
           width="100%"
-          height="600rem"
+          height={600}
           style={{"border": 0}}
           allowFullScreen={false}
           loading="lazy"
