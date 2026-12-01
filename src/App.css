@@ -42,7 +42,8 @@ body {
 }
 
 .header1-wrapper, .header2-wrapper {
-    width: 70%;
+    width: 85%;
+    max-width: 1600px;
     height: 100%;
     display: flex;
     justify-content: space-between;
@@ -141,7 +142,8 @@ a {
     display: grid;
     --aside-width: 16.5rem;
     grid-template-columns: var(--aside-width) 1fr var(--aside-width);
-    width: 70%;
+    width: 85%;
+    max-width: 1600px;
     height: 100%;
 }
 .left-sidebar, .right-sidebar {
