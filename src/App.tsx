@@ -4,13 +4,10 @@
 import React, {useState} from 'react'
 import {BrowserRouter as Router, Link, Route, Switch} from 'react-router-dom';
 import {useMediaQuery} from 'react-responsive'
-import {Carousel} from 'react-responsive-carousel'
 import * as Util from "./util"
 import useVideoLister from "./videoLister"
-import useCarousel from './carousel';
 
 import './App.css';
-import 'react-responsive-carousel/lib/styles/carousel.min.css'
 
 import socialIcons from "./assets/social_icons"
 import johirFolyoiratImg from "./assets/johir_folyoirat.png"
@@ -34,10 +31,6 @@ import Szeminarium from "./pages/szeminarium/Szeminarium";
 function App() {
   const isMobile = useMediaQuery({query: '(max-width: 960px)'})
 
-  const [images, setImages] = useState<string[]>([])
-
-  useCarousel(setImages)
-
   return (
     <Router>
       <header>
@@ -51,18 +44,6 @@ function App() {
             <Switch>
               <Route path={"/"} exact render={() =>
                 <>
-                  <Carousel
-                    showThumbs={false}
-                    autoPlay
-                    interval={8000}
-                    infiniteLoop
-                    transitionTime={1250}
-                    showStatus={false}
-                    className={"center-carousel"}
-                  >
-                    {images.map((image, index) => <img key={index} src={image} alt={`JHM Carousel #${index + 1}`}/>)}
-                  </Carousel>
-
                   <Divider/>
 
                   <div
