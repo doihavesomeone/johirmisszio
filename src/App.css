@@ -392,13 +392,18 @@ ul {
 /* MOBILE VIEW / MOBIL KINÉZET */
 @media screen and (max-width: 960px) {
     .header1 {
-        height: 5rem;
+        height: auto;
+        min-height: 5rem;
+        padding: .8rem 1.2rem;
     }
     .header1-wrapper, .header2-wrapper, .main-wrapper {
         width: 100%;
     }
-    .header1, .header2 {
+    .header2 {
         padding: 0 1.2rem;
+    }
+    .logo-text {
+        font-size: 1.4rem;
     }
     .header2-wrapper {
         row-gap: .7rem;
