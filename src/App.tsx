@@ -91,7 +91,7 @@ function UpperHeader() {
     <div className={"header1-wrapper"}>
       <div className={"logo-wrapper"}>
         {/*<img src={logo} alt={"logo"} className={"logo"}/>*/}
-        <Link to={"/"} className={"logo-text"}>Budapesti Jó Hír Misszió Gyülekezet</Link>
+        <Link to={"/"} className={"logo-text"}>Budapesti Jó Hír Misszió Baptista Gyülekezet</Link>
       </div>
       <div className={"social-wrapper"}>
         <a href={"https://www.facebook.com/johirmisszio"} target={"_blank"} rel="noreferrer">
