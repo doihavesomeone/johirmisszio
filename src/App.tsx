@@ -17,7 +17,6 @@ import bookImage from "./assets/pos_konyv.png"
 import JoHirFolyoirat from "./pages/johirf/JoHirFolyoirat";
 import KikVagyunk from "./pages/rolunk/KikVagyunk";
 import Hitvallas from "./pages/rolunk/Hitvallas";
-import ParkOckSooLelkesz from "./pages/rolunk/ParkOckSooLelkesz";
 import GraciasKorus from "./pages/gracias_korus/GraciasKorus";
 import IYF from "./pages/iyf/IYF";
 import Kapcsolat from "./pages/kapcsolat/Kapcsolat";
@@ -63,7 +62,6 @@ function App() {
 
               <Route path={"/rolunk/kikvagyunk"} exact component={KikVagyunk} />
               <Route path={"/rolunk/hitvallas"} exact component={Hitvallas} />
-              <Route path={"/rolunk/parkocksoo"} exact component={ParkOckSooLelkesz} />
 
               <Route path={"/graciaskorus"} exact component={GraciasKorus}/>
               <Route path={"/iyf"} exact component={IYF}/>
@@ -112,7 +110,6 @@ function LowerHeader() {
       <DropdownLink text={"Rólunk"}>
         <Link to={"/rolunk/kikvagyunk"}>Bemutatkozó</Link>
         <Link to={"/rolunk/hitvallas"}>Hitvallás</Link>
-        <Link to={"/rolunk/parkocksoo"}>Park Ock Soo lelkész</Link>
       </DropdownLink>
       <DropdownLink text={"Prédikációk"}>
         <Link to={"/konyvek"}>Könyvek</Link>
