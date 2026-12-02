@@ -110,7 +110,7 @@ function LowerHeader() {
   return <div className={"header2"}>
     <nav className={"header2-wrapper"}>
       <DropdownLink text={"Rólunk"}>
-        <Link to={"/rolunk/kikvagyunk"}>Kik vagyunk</Link>
+        <Link to={"/rolunk/kikvagyunk"}>Bemutatkozó</Link>
         <Link to={"/rolunk/hitvallas"}>Hitvallás</Link>
         <Link to={"/rolunk/parkocksoo"}>Park Ock Soo lelkész</Link>
       </DropdownLink>
