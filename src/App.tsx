@@ -15,7 +15,6 @@ import {rightSideLinksImages as rsli} from "./assets"
 import bookImage from "./assets/pos_konyv.png"
 
 import JoHirFolyoirat from "./pages/johirf/JoHirFolyoirat";
-import MagyarJHM from "./pages/rolunk/MagyarJHM";
 import KikVagyunk from "./pages/rolunk/KikVagyunk";
 import Hitvallas from "./pages/rolunk/Hitvallas";
 import ParkOckSooLelkesz from "./pages/rolunk/ParkOckSooLelkesz";
@@ -62,7 +61,6 @@ function App() {
                   </div>
                 </>} />
 
-              <Route path={"/rolunk/magyarjhm"} exact component={MagyarJHM} />
               <Route path={"/rolunk/kikvagyunk"} exact component={KikVagyunk} />
               <Route path={"/rolunk/hitvallas"} exact component={Hitvallas} />
               <Route path={"/rolunk/parkocksoo"} exact component={ParkOckSooLelkesz} />
@@ -112,7 +110,6 @@ function LowerHeader() {
   return <div className={"header2"}>
     <nav className={"header2-wrapper"}>
       <DropdownLink text={"Rólunk"}>
-        <Link to={"/rolunk/magyarjhm"}>A Magyar Jó Hír Misszió</Link>
         <Link to={"/rolunk/kikvagyunk"}>Kik vagyunk</Link>
         <Link to={"/rolunk/hitvallas"}>Hitvallás</Link>
         <Link to={"/rolunk/parkocksoo"}>Park Ock Soo lelkész</Link>
