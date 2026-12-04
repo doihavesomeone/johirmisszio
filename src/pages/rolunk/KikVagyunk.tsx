@@ -7,16 +7,13 @@ export default function KikVagyunk() {
     <TextPageTemplate
       title={"Bemutatkozó"}
       paragraphs={[
-        "A Charles Studd (D.L Moody és Hudson Taylor munkatársa) által alapított WEC International szervezet, melyet az Egyetemisták Evangéliumi Mozgalmának úttörőjeként tartottak számon –1956-ban Dél-Koreába küldte Kays Glass misszionáriust. Glass és a vele együtt munkálkodó misszionáriusok missziós iskolát alapítottak Dél-Koreában. Az elsők közül került ki Park Ock Soo lelkész Úr, aki 1972-ben megalapította a Good News Mission-t. Miután a külföldről érkezett misszionáriusok 1975-ben a visszatértek hazájukba, Park lelkész urat bízták meg a misszió vezetésével, amely 1976 óta az ő vezetése alatt áll. Koreában jelenleg 178 gyülekezet folytatja a missziós tevékenységét és napjainkig mintegy 214 misszionáriust küldött ki a világ 80 országába. Megalapította a Mahanaim Bibliai főiskolát, amelynek keretében koreai és más nemzetiségű misszionáriusok képzését és nevelését végzi. A Jó Hír Misszió Koreában és világszerte több mint 760 gyülekezet megalapítójának vallhatja magát.",
-        "A Jó Hír Misszió bibliai szemináriumok, nyári és téli lelki gyakorlatok, valamint az egyetemisták részére szervezett táborok által hirdeti az Evangéliumot Koreában és világszerte. A missziós tevékenységhez csatlakozva, több mint 30 országban került már sor az NGO megalapítására is, melynek keretében különböző kulturális programok, akadémiák, önismereti tréningek kerülnek megrendezésre, valamint zajlik a fiatalok továbbképzése és a fiatal vezetők kinevelése.",
-        "A Jó Hír Misszió bibliai szemináriumok, nyári és téli lelki gyakorlatok, valamint az egyetemisták részére szervezett táborok által hirdeti az Evangéliumot Koreában és világszerte. A missziós tevékenységhez csatlakozva, több mint 30 országban került már sor az NGO megalapítására is, melynek keretében különböző kulturális programok, akadémiák, önismereti tréningek kerülnek megrendezésre, valamint zajlik a fiatalok továbbképzése és a fiatal vezetők kinevelése.",
-        "A jelenlegi állás szerint a Jó Hír Misszió globális jelenlétének statisztikai mutatói a következők:",
-        "– 180 gyülekezet Korea szerte",
-        "– 600 gyülekezet világszerte (ebből 182 gyülekezetet koreai misszionáriusok alapítottak)",
-        "– 220 misszionárius delegálása Koreából",
-        "– mintegy 500 lelkész delegálása nemzetközi gyülekezeteink által",
-        "– 2002 óta a mai napig, 5500 fő önkéntes egyetemista kiküldése 1 éves szolgálatra",
-        "– 40 Mahanaim Bibliai főiskola megalapítása világszerte"
+        "Gyülekezetünk 1996-ban kezdte történetét, amikor Lee Daedoo lelkész családjával Budapestre érkezett, hogy gyülekezetet plántáljon. Akkor még nem beszélt sem magyarul, sem angolul, és nem várta senki, hogy eligazítsa – mégis szilárd hittel jött, abban bízva, hogy Isten már mindent előkészített az útjára.",
+        "És valóban így is történt: az Úr olyan embereket állított mellé, akik segítettek neki szállást találni, majd nyelvtanárt is küldött, hogy fokozatosan megismerje az országot és az itt élő embereket – akik közül akkoriban sokan még nem ismerték az Evangéliumot.",
+        "Így indult el a kis gyülekezet egy budapesti lakásban, a VI. kerületben. Az Úr vezetése később a XVI. kerületbe, majd a mai zuglói otthonunkba vitte tovább a közösséget, ahol lelkipásztorunk a mai napig szolgál.",
+        "Lee lelkész – bár nem tökéletes kiejtéssel, de – magyarul hirdeti az Igét: Isten kegyelméből az elmúlt 30 év alatt annyira megtanulta a nyelvet, hogy folyékonyan tud beszélni és prédikálni magyarul.",
+        "Gyülekezetünk tagjainak többsége magyar, de közösségünk egyre nemzetközibb: járnak hozzánk ukrán, mexikói, kambodzsai és koreai testvérek is.",
+        "Családias gyülekezetünket két dolog jellemzi: az igehirdetés, amely a testvéreket a hitben való növekedésre ösztönzi, és az Evangélium hirdetése minél több ember felé Magyarországon.",
+        "Ha olyan gyülekezetet keresel, ahol lelki otthonra és testvéri szeretetre találhatsz, nálunk megtalálod a helyed. Szeretettel várunk!"
       ]}
       id={"kikvagyunk"}
       img={
