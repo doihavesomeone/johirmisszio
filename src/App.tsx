@@ -215,7 +215,7 @@ function RightSidebar() {
           <b>Istentisztelet</b><br/>
           Vasárnap 10:30<br/>
           <b>Ifi-alkalom</b><br/>
-          Vasárnap 15:00<br/>
+          Csütörtök 18:30<br/>
           <b>Bibliaóra</b><br/>
           Szombat 19:00<br/>
           <b>Biblia-kör</b><br/>
