@@ -29,7 +29,7 @@ export default function Hitvallas() {
         "10. Krisztus visszajövetele",
         "Hisszük, hogy Jézus Krisztus dicsőségben és hatalommal vissza fog térni, hogy ítéljen élőket és holtakat; a benne hívők örök életre, az Őt elutasítók örök elválasztottságra támadnak fel.",
         "11. Az Evangélium",
-        "„Mert az Istennek igazsága jelentetik ki abban hitből hitbe…” (Róm. 1:17) Miután Luther Márton elnyerte Isten igazságát ezen ige által, elindította a hit megújításának, a reformációnak folyamatát. „Az Isten pedig a mi hozzánk való szerelmét abban mutatta meg, hogy mikor még bűnösök voltunk, Krisztus érettünk meghalt. Minekutána azért most megigazultunk az ő vére által…” (Róm. 5:8-9) Ez a kegyelem Evangéliuma, amit Pál apostol hirdetett, és amit mi is hirdetünk."
+        "„Mert az Istennek igazsága jelentetik ki abban hitből hitbe…” (Róm. 1:17) „Az Isten pedig a mi hozzánk való szerelmét abban mutatta meg, hogy mikor még bűnösök voltunk, Krisztus érettünk meghalt. Minekutána azért most megigazultunk az ő vére által…” (Róm. 5:8-9) Ez a kegyelem Evangéliuma, amit Pál apostol hirdetett, és amit mi is hirdetünk."
       ]}
       id={"hitvallas"}
       img={
