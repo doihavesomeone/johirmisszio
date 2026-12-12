@@ -21,7 +21,7 @@ export default function useVideoLister(
 }
 
 const generateVideoData = (items: any[], listId: string): videosArrayType => items.map((item: any) => {
-  const title = item.snippet.title
+  const title = item.snippet.title.replace(/^\d{4}\.\d{2}\.\d{2}\.?\s*/, "")
   const videoId = item.snippet.resourceId.videoId
   const videoLink = `https://www.youtube.com/watch?v=${videoId}&list=${listId}`
   const date = new Date(Date.parse(item.snippet.publishedAt))
