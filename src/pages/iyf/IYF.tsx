@@ -1,4 +1,5 @@
 import React from "react"
+import "./IYF.css"
 import images from "./images"
 import pointerImg from "../../assets/pointer.png"
 
@@ -17,7 +18,7 @@ export default function IYF() {
           <img src={pointerImg} alt={"pointer"} className={"pointer-on-img"}/>
         </div>
       </a>
-      <div className={"title"}>International Youth Fellowship</div>
+      <div className={"title iyf-title"}>International Youth Fellowship</div>
 
       <p><b>Az IYF szívvel-lélekkel neveli a fiatalokat</b></p>
       <p className={"no-margin"}><i>„Minden ember arra vágyik, hogy meglelje az igazi boldogságot. A legtöbben azt
