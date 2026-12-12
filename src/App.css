@@ -227,8 +227,6 @@ a {
     /*overflow: hidden;*/
     /*text-overflow: ellipsis;*/
     word-wrap: break-word;
-    word-break: break-word;
-    hyphens: auto;
     max-width: 80%;
     display: inline-block;
 }
