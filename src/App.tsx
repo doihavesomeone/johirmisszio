@@ -132,7 +132,7 @@ function DropdownLink(props: { text: string, children?: React.ReactNode }) {
       className={"dropdown-link"}
       onMouseEnter={() => setOpen(true)}
       onMouseLeave={() => setOpen(false)}
-      // onClick={() => setOpen(!open)}
+      onClick={() => setOpen(!open)}
     >
       {props.text}
       {open && <nav className={"dropdown"}>{props.children}</nav>}
