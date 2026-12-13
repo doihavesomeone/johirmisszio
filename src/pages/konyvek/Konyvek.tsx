@@ -21,10 +21,10 @@ export default function Konyvek() {
         title={"Bűnbánat és hit"}
         author={"Ock Soo Park"}
         description={"Isten kegyelmének köszönhetően egy napon rájöttem, hogy a bensőm gonosz. Felismertem, hogy ez " +
-        "az oka annak, hogy gonosz, mocskos, trá¬gár és közönséges vagyok. Felsimertem, hogy nem lehet hitem, " +
-        "hiszen a bensőm, amiben gonoszság lakozik, még a múltbeli tetteimnél is mocs¬kosabb. „Alapvetően gonosz " +
-        "ember vagyok. Nem tudok jót tenni. Mocs¬kos vagyok.” Azóta megtagadom önmagam, nem bízok magamban és " +
-        "eldobom a gondolataimat. Így Jézus csodálatos módon a szívembe köl¬tözött, az életem tisztává vált, a " +
+        "az oka annak, hogy gonosz, mocskos, trágár és közönséges vagyok. Felsimertem, hogy nem lehet hitem, " +
+        "hiszen a bensőm, amiben gonoszság lakozik, még a múltbeli tetteimnél is mocskosabb. „Alapvetően gonosz " +
+        "ember vagyok. Nem tudok jót tenni. Mocskos vagyok.” Azóta megtagadom önmagam, nem bízok magamban és " +
+        "eldobom a gondolataimat. Így Jézus csodálatos módon a szívembe költözött, az életem tisztává vált, a " +
         "bensőm pedig megváltozott."}
         pdfName={"Bunbanat_es_hit"}
       />

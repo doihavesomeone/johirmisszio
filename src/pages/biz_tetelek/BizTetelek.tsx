@@ -37,7 +37,7 @@ export default function BizTetelek() {
   return (
     <div className={"pad-1 textpagetemplate"}>
       <div className={"title"}>Bizonyságtételek</div>
-      <p><i>„Újjászületésem előtt bármit is tettem, semmi sem sikerült. De miután újjászülettem, egyetlen alkalom¬mal
+      <p><i>„Újjászületésem előtt bármit is tettem, semmi sem sikerült. De miután újjászülettem, egyetlen alkalommal
           sem szenvedtem vereséget.”
       </i></p>
 
