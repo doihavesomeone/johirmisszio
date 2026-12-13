@@ -417,10 +417,13 @@ ul {
     .dropdown-link {
         position: static;
         height: auto;
+        flex-direction: column;
+        flex-basis: 100%;
     }
     .dropdown {
         position: static;
         width: 100%;
+        align-self: stretch;
         left: 0;
         margin-top: .3rem;
     }
