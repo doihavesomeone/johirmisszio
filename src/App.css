@@ -433,13 +433,14 @@ ul {
 
     .johir-folyoirat {
         font-size: 1.3rem;
+        text-align: left;
     }
 
     .textpagetemplate {
         text-align: left;
     }
 
-    .iyf-title {
+    .title.iyf-title {
         white-space: normal;
     }
 }

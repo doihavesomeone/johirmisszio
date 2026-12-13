@@ -126,13 +126,19 @@ function LowerHeader() {
 
 function DropdownLink(props: { text: string, children?: React.ReactNode }) {
   const [open, setOpen] = useState(false)
+  const isMobile = useMediaQuery({query: '(max-width: 960px)'})
+
+  const hoverHandlers = isMobile ? {} : {
+    onMouseEnter: () => setOpen(true),
+    onMouseLeave: () => setOpen(false),
+  }
+  const clickHandler = isMobile ? {onClick: () => setOpen(!open)} : {}
 
   return (
     <div
       className={"dropdown-link"}
-      onMouseEnter={() => setOpen(true)}
-      onMouseLeave={() => setOpen(false)}
-      onClick={() => setOpen(!open)}
+      {...hoverHandlers}
+      {...clickHandler}
     >
       {props.text}
       {open && <nav className={"dropdown"}>{props.children}</nav>}
