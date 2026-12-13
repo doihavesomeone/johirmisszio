@@ -26,8 +26,6 @@ import NotFound from "./pages/NotFound";
 import Szeminarium from "./pages/szeminarium/Szeminarium";
 
 function App() {
-  const isMobile = useMediaQuery({query: '(max-width: 960px)'})
-
   return (
     <Router>
       <header>
@@ -36,7 +34,7 @@ function App() {
       </header>
       <main className={"main"}>
         <div className={"main-wrapper"}>
-          {!isMobile && <LeftSidebar/>}
+          <LeftSidebar/>
           <div className={"center"}>
             <Switch>
               <Route path={"/"} exact render={() =>
@@ -75,7 +73,7 @@ function App() {
               <Route component={NotFound}/>
             </Switch>
           </div>
-          {!isMobile && <RightSidebar/>}
+          <RightSidebar/>
         </div>
       </main>
     </Router>

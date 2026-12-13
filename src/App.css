@@ -432,7 +432,9 @@ ul {
         grid-template-columns: 1fr;
     }
 
-    .center {border: none}
+    .center {border: none; order: 1;}
+    .left-sidebar {order: 2; padding: .8rem 0; margin-top: 1rem;}
+    .right-sidebar {order: 3; padding: .8rem 0; margin-top: 1rem;}
 
     .johir-folyoirat {
         font-size: 1.3rem;
