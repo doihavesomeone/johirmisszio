@@ -1,6 +1,6 @@
 import React from "react";
 import TextPageTemplate from "../TextPageTemplate";
-import kikvagyunkimg from "./KikVagyunk.jpg"
+import kikvagyunkimg from "./GoodNewsMission.jpg"
 
 export default function KikVagyunk() {
   return (
