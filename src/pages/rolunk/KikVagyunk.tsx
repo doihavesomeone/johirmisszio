@@ -20,7 +20,7 @@ export default function KikVagyunk() {
         (<img src={kikvagyunkimg} alt={"Kik vagyunk"} />)
       }
       imgAlign={"right"}
-      imgWidth={25}
+      imgWidth={14}
     />
   )
 }
