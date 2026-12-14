@@ -37,9 +37,6 @@ export default function BizTetelek() {
   return (
     <div className={"pad-1 textpagetemplate"}>
       <div className={"title"}>Bizonyságtételek</div>
-      <p><i>„Újjászületésem előtt bármit is tettem, semmi sem sikerült. De miután újjászülettem, egyetlen alkalommal
-          sem szenvedtem vereséget.”
-      </i></p>
 
       <div className={"ta-r mb-1"}>
         <img src={alairasImg} alt={"Ock Soo Park aláírása"} className={"w10"}/>
