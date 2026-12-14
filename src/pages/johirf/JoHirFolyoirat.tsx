@@ -2,12 +2,12 @@ import React, {useState} from "react";
 import "./JoHirFolyoirat.css"
 
 export default function JoHirFolyoirat() {
-  const [selectedOptionIdx, setSelectedOptionIdx] = useState<number | null>(null)
+  const [selectedOptionIdx, setSelectedOptionIdx] = useState<number>(0)
 
   const options: Option[] = [
-    {title: "Ock Soo Park", element: OSPPredikaciok()},
-    {title: "Zöld legelő", pastor: "Kim Young Sam", element: ZLPredikaciok()},
-    {title: "Az elveszett lelkekért", pastor: "Kim Hung Soon", element: ELPredikaciok()}
+    {title: "Ock Soo Park", color: "#c0392b", bgColor: "#fef0f0", element: OSPPredikaciok()},
+    {title: "Zöld legelő", pastor: "Kim Young Sam", color: "#1e8f5f", bgColor: "#dff0e9", element: ZLPredikaciok()},
+    {title: "Az elveszett lelkekért", pastor: "Kim Hung Soon", color: "#0359b0", bgColor: "#e0f3ff", element: ELPredikaciok()}
   ]
 
   return (
@@ -15,13 +15,15 @@ export default function JoHirFolyoirat() {
       <div className={"title"}>Jó Hír folyóirat</div>
       <div className={"options mb-1p4"}>
         {options.map((option, optionIdx) => {
+          const isActive = selectedOptionIdx === optionIdx
           return (
             <div
-              className={`option${selectedOptionIdx === optionIdx ? " active-option" : ""}`}
+              className={`option${isActive ? " active-option" : ""}`}
               onClick={() => setSelectedOptionIdx(optionIdx)}
               key={`fi_option_${optionIdx}`}
+              style={isActive ? {backgroundColor: option.bgColor, borderBottomColor: option.color} : undefined}
             >
-              <b>{option.title}</b>
+              <b style={isActive ? {color: option.color} : undefined}>{option.title}</b>
 
               {option.pastor && (<><br/>{option.pastor}</>)}
               <br/>lelkész prédikációi
@@ -30,9 +32,7 @@ export default function JoHirFolyoirat() {
         })}
       </div>
 
-      {selectedOptionIdx != null ? options[selectedOptionIdx].element : (
-        <div style={{fontSize:"1.5rem"}}>Válassz egyet!</div>
-      )}
+      {options[selectedOptionIdx].element}
     </div>
   )
 }
@@ -104,5 +104,7 @@ function PreachingList(props: {preachings: string[], url: string, bgColor: strin
 interface Option {
   title: string,
   pastor?: string,
+  color: string,
+  bgColor: string,
   element: JSX.Element
 }

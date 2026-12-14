@@ -1,6 +1,7 @@
 .options {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
+    gap: .6rem;
 }
 .option {
     display: grid;
@@ -8,16 +9,22 @@
     text-align: center;
     font-size: 1rem;
     color: #0359b0;
-    /*font-weight: bold;*/
     border: 1px solid #e3e3e3;
-    padding: .5rem 0;
+    border-bottom: 3px solid transparent;
+    border-radius: 0.6rem;
+    padding: .6rem 0;
     cursor: pointer;
+    background: #fff;
+    transition: background-color .15s ease, border-color .15s ease;
 }
 .option > b {
     font-size: 1.3rem;
 }
-.option:hover, .active-option {
+.option:hover {
     background-color: #f5f5f5;
+}
+.active-option {
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.07);
 }
 
 .fi-list {
@@ -32,22 +39,30 @@
 .preaching {
     display: flex;
     gap: .75rem;
-    border: 1px solid #e3e3e3;
-    /*background-color: #f0feeb;*/
+    border: 1px solid #ebebeb;
+    border-radius: 0.6rem;
+    box-shadow: 0 2px 8px rgba(3, 89, 176, 0.06);
     font-size: 1.3rem;
-    padding: .5rem;
+    padding: .6rem .75rem;
     text-align: center;
     justify-content: flex-start;
     align-items: center;
     width: 100%;
+    transition: box-shadow .15s ease;
+}
+.preaching:hover {
+    box-shadow: 0 3px 12px rgba(3, 89, 176, 0.14);
 }
 .preaching > div {
     display: inline-block;
 }
 .preaching-idx {
-    padding: 0 0.5rem;
-    font-size: 1.56rem;
+    min-width: 1.6rem;
+    padding: .15rem 0;
+    font-size: 1.15rem;
     font-weight: bold;
-    border: 1px solid #c6c6c6;
-    font-family: 'Times New Roman', serif;
+    text-align: center;
+    border-radius: 999px;
+    background: #fff;
+    box-shadow: inset 0 0 0 1px #c6c6c6;
 }
