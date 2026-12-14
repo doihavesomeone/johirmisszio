@@ -15,6 +15,7 @@ export default function Konyvek() {
         "Az igazi hit viszont olyan, mint Dávid hite, aki beismerte, hogy ő maga semmire nem képes, ezért inkább " +
         "alkalmat ad Istennek a munkálkodásra."}
         pdfName={"David_elete"}
+        coverName={"David_elete"}
       />
 
       <Book
@@ -27,6 +28,7 @@ export default function Konyvek() {
         "eldobom a gondolataimat. Így Jézus csodálatos módon a szívembe költözött, az életem tisztává vált, a " +
         "bensőm pedig megváltozott."}
         pdfName={"Bunbanat_es_hit"}
+        coverName={"Bunbanat_es_hit"}
       />
 
       <Book
@@ -44,10 +46,11 @@ export default function Konyvek() {
       <Book
         title={"A szív földjén állva"}
         author={"Ock Soo Park"}
-        description={"Ha megismerjük szívünk világát, igazi boldogságot és valódi örömöt fedezhetünk fel, amit " + 
+        description={"Ha megismerjük szívünk világát, igazi boldogságot és valódi örömöt fedezhetünk fel, amit " +
         "személyesen is átélhetünk. De ha az ember csak a testi élvezetekre törekszik, úgy nagyon nehéz lesz igazi, " +
         "szívből jövő boldogságot találnia."}
         pdfName={"A_sziv_foldjen_allva"}
+        coverName={"A_sziv_foldjen_allva"}
       />
 
       <Book
@@ -60,6 +63,7 @@ export default function Konyvek() {
         "és megszabaduljanak a hamis gondolatoktól, ezáltal szép és boldog életet éljenek. Azt kívánom továbbá, " +
         "hogy az emberek közötti kommunikáció zavartalan legyen, hogy igazán boldogan élhessünk egymás mellett."}
         pdfName={"Bennem_van_de_nem_en_vagyok"}
+        coverName={"Bennem_van_de_nem_en_vagyok"}
       />
     </div>
   )
@@ -67,23 +71,33 @@ export default function Konyvek() {
 
 function Book(props: BookProps) {
   return (
-    <div className={"bookbox mb-1"}>
-      <div className={"book-title mb-0p5"}>{props.title}</div>
+    <div className={"bookbox mb-1 book-with-cover"}>
+      {props.coverName && (
+        <img
+          className={"book-cover"}
+          src={process.env.PUBLIC_URL + `/konyvek-covers/${props.coverName}.jpg`}
+          alt={`${props.title} – könyvborító`}
+        />
+      )}
 
-      <div className={"mb-0p5"}>írta: <b>{props.author}</b></div>
+      <div className={"book-content"}>
+        <div className={"book-title mb-0p5"}>{props.title}</div>
 
-      <p className={"book-description"}>
-        {props.description}
-      </p>
+        <div className={"mb-0p5"}>írta: <b>{props.author}</b></div>
 
-      <a
-        className={"book-link"}
-        href={process.env.PUBLIC_URL + `/pdf/konyvek/${props.pdfName}.pdf`}
-        rel={"noreferrer"}
-        target={"_blank"}
-      >
-        A könyv itt olvasható.
-      </a>
+        <p className={"book-description"}>
+          {props.description}
+        </p>
+
+        <a
+          className={"book-link"}
+          href={process.env.PUBLIC_URL + `/pdf/konyvek/${props.pdfName}.pdf`}
+          rel={"noreferrer"}
+          target={"_blank"}
+        >
+          A könyv itt olvasható.
+        </a>
+      </div>
     </div>
   )
 }
@@ -92,5 +106,6 @@ interface BookProps {
   title: string,
   author: string,
   description: string,
-  pdfName: string
+  pdfName: string,
+  coverName?: string
 }
