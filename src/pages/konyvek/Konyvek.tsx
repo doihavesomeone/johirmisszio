@@ -81,21 +81,23 @@ function Book(props: BookProps) {
       )}
 
       <div className={"book-content"}>
-        <div className={"book-title mb-0p5"}>{props.title}</div>
+        <div className={"book-title"}>{props.title}</div>
 
-        <div className={"mb-0p5"}>írta: <b>{props.author}</b></div>
+        <div className={"book-author"}>írta: <b>{props.author}</b></div>
+
+        <hr className={"book-divider"} />
 
         <p className={"book-description"}>
           {props.description}
         </p>
 
         <a
-          className={"book-link"}
+          className={"book-link folyoirat-btn brown-btn"}
           href={process.env.PUBLIC_URL + `/pdf/konyvek/${props.pdfName}.pdf`}
           rel={"noreferrer"}
           target={"_blank"}
         >
-          A könyv itt olvasható.
+          A könyv itt olvasható <span className={"arrow"}>→</span>
         </a>
       </div>
     </div>
