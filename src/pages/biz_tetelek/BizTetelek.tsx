@@ -24,11 +24,11 @@ export default function BizTetelek() {
     "Kíméletlen bűnözők",
     "Miközben a hideg padlón térdeltem",
     "Ha nem mész el, megölünk!",
-    "Young Mok Hwang testvér",
+    "Young-Mok Hwang testvér",
     "Isten átöleli a szívemet",
     "Isten az Ő akaratában tartja az életemet",
     "Azóta sem változtál meg?",
-    "Ock Soo, hogyan változtak jobbá a körülményeid?",
+    "Ock-Soo, hogyan változtak jobbá a körülményeid?",
     "Bevonulás",
     "Korábban én is ilyen ember voltam"
   ]
