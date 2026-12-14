@@ -1,6 +1,5 @@
 import React from "react"
 import "./BizTetelek.css"
-import alairasImg from "./alairas.png"
 
 export default function BizTetelek() {
   const biztTitles: string[] = [
@@ -37,10 +36,6 @@ export default function BizTetelek() {
   return (
     <div className={"pad-1 textpagetemplate"}>
       <div className={"title"}>Bizonyságtételek</div>
-
-      <div className={"ta-r mb-1"}>
-        <img src={alairasImg} alt={"Ock Soo Park aláírása"} className={"w10"}/>
-      </div>
 
       <div className={"bt-list"}>
         {biztTitles.map((biztTitle, biztIdx) => (
