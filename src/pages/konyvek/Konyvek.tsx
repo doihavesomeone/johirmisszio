@@ -71,7 +71,7 @@ export default function Konyvek() {
 
 function Book(props: BookProps) {
   return (
-    <div className={"bookbox mb-1 book-with-cover"}>
+    <div className={"bookbox mb-1"}>
       {props.coverName && (
         <img
           className={"book-cover"}
