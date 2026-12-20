@@ -1,12 +1,61 @@
+.bizt-intro {
+    font-size: 1.2rem;
+    line-height: 1.55;
+    color: #333;
+    margin: 0 0 1rem;
+    max-width: 42rem;
+    text-align: left;
+}
+
+.bizt-start-btn {
+    display: inline-block;
+    background-color: #0359b0;
+    color: #fff;
+    font-size: 1rem;
+    font-weight: bold;
+    text-decoration: none;
+    padding: .55rem 1.1rem;
+    border-radius: 0.4rem;
+    margin-bottom: 1.5rem;
+    transition: background-color .15s ease;
+}
+.bizt-start-btn:hover {
+    background-color: #024685;
+}
+
+.bt-parts {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    border-top: 1px solid #eee;
+    padding-top: 1.25rem;
+}
+
+.bt-part-title {
+    color: brown;
+    font-weight: bold;
+    font-size: 1.05rem;
+    text-transform: uppercase;
+    letter-spacing: .02em;
+    margin-bottom: .15rem;
+}
+
+.bt-part-blurb {
+    color: #888;
+    font-size: .95rem;
+    margin-bottom: .6rem;
+    text-align: left;
+}
+
 .bizt-box {
     display: flex;
     gap: .75rem;
     border: 1px solid #ebebeb;
     border-radius: 0.6rem;
     box-shadow: 0 2px 8px rgba(3, 89, 176, 0.06);
-    font-size: 1.3rem;
-    padding: .6rem .75rem;
-    text-align: center;
+    font-size: 1.15rem;
+    padding: .5rem .75rem;
+    text-align: left;
     justify-content: flex-start;
     align-items: center;
     width: 100%;
@@ -15,15 +64,26 @@
 .bizt-box:hover {
     box-shadow: 0 3px 12px rgba(3, 89, 176, 0.14);
 }
+.bizt-box-title {
+    line-height: 1.3;
+    text-align: left;
+}
+.bizt-box-teaser {
+    color: #999;
+    font-size: .85rem;
+    margin-top: .1rem;
+    text-align: left;
+}
 .bizt-idx {
     min-width: 1.6rem;
     padding: .15rem 0;
-    font-size: 1.15rem;
+    font-size: 1rem;
     font-weight: bold;
     text-align: center;
     border-radius: 999px;
     background: #fff;
     box-shadow: inset 0 0 0 1px #c6c6c6;
+    align-self: flex-start;
 }
 .bt-list {
     display: flex;
