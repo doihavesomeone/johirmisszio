@@ -3,7 +3,12 @@ import "./Szeminarium.css"
 
 export default function Szeminarium() {
   const szeminariumok: SzeminariumProps[] = [
-    {title: "Nabukadonozor álma", author: "Oh Yong Seon", description: "Lelki gyakorlat – 2000. április 19-23."},
+    {
+      title: "Nabukadonozor álma",
+      author: "Oh Yong Seon",
+      description: "Lelki gyakorlat – 2000. április 19-23.",
+      teaser: "Dániel próféta könyvétől (Nabukadonozor álma) Pál apostol levelein át a feltámadásig – öt nap tanításai Isten valóságáról és Krisztusról.",
+    },
   ]
 
   return (
@@ -12,13 +17,17 @@ export default function Szeminarium() {
 
       {szeminariumok.map((szem, szemIdx) =>
         (
-          <div className={"szembox mb-1"}>
+          <div className={"szembox mb-1"} key={`szem_${szemIdx}`}>
             <div className={"szem-title mb-0p5"}>{szem.title}</div>
 
             <div className={"mb-0p5"}>prédikátor: <b>{szem.author} lelkész</b></div>
 
             <p className={"szem-description"}>
               {szem.description}
+            </p>
+
+            <p className={"szem-teaser"}>
+              {szem.teaser}
             </p>
 
             <a
@@ -39,5 +48,6 @@ export default function Szeminarium() {
 interface SzeminariumProps {
   title: string,
   author: string,
-  description: string
+  description: string,
+  teaser: string
 }
