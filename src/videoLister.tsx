@@ -7,21 +7,42 @@ export default function useVideoLister(
   setJanosEvVideos: React.Dispatch<React.SetStateAction<videosArrayType>>
 ) {
   useEffect(() => {
-    Promise.all([vasPredVideosReq(), janosEvVideosReq()]).then(responses => {
-      const vasPredItems = responses[0].data.items
-      const janosEvItems = responses[1].data.items
-
-      const vasPredVideosList = generateVideoData(vasPredItems, playlistId.VASPRED);
-      setVasPredVideos(vasPredVideosList)
-
-      const janosEvVideosList = generateVideoData(janosEvItems, playlistId.JANOSEV)
-      setJanosEvVideos(janosEvVideosList)
+    Promise.all([fetchAllItems(playlistId.VASPRED), fetchAllItems(playlistId.JANOSEV)]).then(([vasPredItems, janosEvItems]) => {
+      setVasPredVideos(generateVideoData(vasPredItems, playlistId.VASPRED))
+      setJanosEvVideos(generateVideoData(janosEvItems, playlistId.JANOSEV))
     }).catch(console.error)
   }, [setVasPredVideos, setJanosEvVideos])
 }
 
+// Playlist position isn't reliable as a recency signal: items get appended at the
+// end when added via the normal "Save to playlist" button, so we fetch every item
+// and sort by each video's own publish date instead of trusting playlist order.
+const fetchAllItems = async (listId: string): Promise<any[]> => {
+  let items: any[] = []
+  let pageToken: string | undefined = undefined
+  do {
+    const response: any = await axios.get("https://www.googleapis.com/youtube/v3/playlistItems", {
+      params: {
+        part: "snippet,contentDetails,status",
+        playlistId: listId,
+        maxResults: 50,
+        pageToken,
+        key: API_KEY
+      }
+    })
+    items = items.concat(response.data.items)
+    pageToken = response.data.nextPageToken
+  } while (pageToken)
+  return items
+}
+
 const generateVideoData = (items: any[], listId: string): videosArrayType => items
   .filter((item: any) => !item.status || item.status.privacyStatus === "public")
+  .sort((a: any, b: any) => {
+    const dateA = Date.parse(a.contentDetails?.videoPublishedAt || a.snippet.publishedAt)
+    const dateB = Date.parse(b.contentDetails?.videoPublishedAt || b.snippet.publishedAt)
+    return dateB - dateA
+  })
   .slice(0, 3)
   .map((item: any) => {
     const title = item.snippet.title.replace(/^\d{4}\.\d{2}\.\d{2}\.?\s*/, "")
@@ -38,20 +59,3 @@ const playlistId = {
   VASPRED: "PLfCg3yltQMK6xXRrxgvgK8PPUB0qffzdZ",
   JANOSEV: "PLfCg3yltQMK6juwGjWbp07G_Ln1LqdTz1"
 }
-
-const vasPredVideosReq = () => axios.get("https://www.googleapis.com/youtube/v3/playlistItems", {
-  params: {
-    part: "snippet,contentDetails,status",
-    playlistId: playlistId.VASPRED,
-    maxResults: 10,
-    key: API_KEY
-  }
-})
-const janosEvVideosReq = () => axios.get("https://www.googleapis.com/youtube/v3/playlistItems", {
-  params: {
-    part: "snippet,contentDetails,status",
-    playlistId: playlistId.JANOSEV,
-    maxResults: 10,
-    key: API_KEY
-  }
-})
