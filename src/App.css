@@ -233,9 +233,38 @@ a {
     display: block;
 }
 
+.vaspred-video-embed {
+    padding: .5rem 0;
+}
+.vaspred-video-embed:not(:first-child):not(:last-child) {
+    border-top: 1px solid #e3e3e3;
+    border-bottom: 1px solid #e3e3e3;
+}
+.vaspred-embed-wrapper {
+    position: relative;
+    width: 100%;
+    padding-top: 56.25%;
+    margin-bottom: .5rem;
+}
+.vaspred-embed-wrapper > iframe {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+}
+
+.vaspred-channel-link {
+    display: inline-block;
+    font-size: .85rem;
+    color: rgb(3,89,176);
+    margin: .4rem 0 .5rem;
+}
+
 .brown-btn {
     border: 1px brown solid;
     background-color: #f6f2f2;
+    cursor: pointer;
+    font: inherit;
+    color: inherit;
 }
 .brown-btn:active, .brown-btn:hover {
     border-color: #d03c3c;

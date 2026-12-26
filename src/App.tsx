@@ -5,7 +5,7 @@ import React, {useState} from 'react'
 import {BrowserRouter as Router, Link, Route, Switch} from 'react-router-dom';
 import {useMediaQuery} from 'react-responsive'
 import * as Util from "./util"
-import useVideoLister from "./videoLister"
+import useVideoLister, {playlistId} from "./videoLister"
 
 import './App.css';
 
@@ -168,6 +168,8 @@ function LeftSidebar() {
 
   useVideoLister(setVasPredVideos, setJanosEvVideos);
 
+  const [playingId, setPlayingId] = useState<string | null>(null)
+
   return (
     <aside className={"left-sidebar"}>
       <div className={"vaspred-title"}>
@@ -176,8 +178,11 @@ function LeftSidebar() {
       </div>
 
       <div className={"vaspred-wrapper"}>
-        {vasPredVideos.map(v => <YoutubeVideo title={v.title} date={v.date} link={v.videoLink} key={v.videoId}/>)}
+        {vasPredVideos.map(v => <YoutubeVideo title={v.title} date={v.date} link={v.videoLink} videoId={v.videoId}
+                                               playingId={playingId} onPlay={() => setPlayingId(v.videoId)} key={v.videoId}/>)}
       </div>
+      <a href={`https://www.youtube.com/playlist?list=${playlistId.VASPRED}`} target={"_blank"} rel={"noreferrer"}
+         className={"vaspred-channel-link"}>Több prédikáció a csatornán →</a>
 
       <Divider />
 
@@ -187,8 +192,11 @@ function LeftSidebar() {
       </div>
 
       <div className={"vaspred-wrapper"}>
-        {janosEvVideos.map(v => <YoutubeVideo title={v.title} date={v.date} link={v.videoLink} key={v.videoId}/>)}
+        {janosEvVideos.map(v => <YoutubeVideo title={v.title} date={v.date} link={v.videoLink} videoId={v.videoId}
+                                               playingId={playingId} onPlay={() => setPlayingId(v.videoId)} key={v.videoId}/>)}
       </div>
+      <a href={`https://www.youtube.com/playlist?list=${playlistId.JANOSEV}`} target={"_blank"} rel={"noreferrer"}
+         className={"vaspred-channel-link"}>Több rész a csatornán →</a>
 
       <Divider />
 
@@ -277,15 +285,33 @@ function RightSidebar() {
   );
 }
 
-function YoutubeVideo(props: { title: string, date: Date, link: string }) {
+function YoutubeVideo(props: { title: string, date: Date, link: string, videoId: string, playingId: string | null, onPlay: () => void }) {
   const dateHunString = Util.dateToHuString(props.date)
+
+  if (props.playingId === props.videoId) {
+    return <div className={"vaspred-video-embed"}>
+      <div className={"vaspred-embed-wrapper"}>
+        <iframe
+          src={`https://www.youtube.com/embed/${props.videoId}?autoplay=1`}
+          title={props.title}
+          frameBorder="0"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowFullScreen
+        />
+      </div>
+      <div className={"vaspred-text-wrapper"}>
+        <b>{props.title}</b><br/>
+        {dateHunString}
+      </div>
+    </div>;
+  }
 
   return <div className={"vaspred-video"}>
     <div className={"vaspred-text-wrapper"}>
       <b>{props.title}</b><br/>
       {dateHunString}
     </div>
-    <a href={props.link} target={"_blank"} className={"vaspred-playbtn brown-btn"}>▶</a>
+    <button onClick={props.onPlay} className={"vaspred-playbtn brown-btn"} aria-label={`${props.title} lejátszása`}>▶</button>
   </div>;
 }
 

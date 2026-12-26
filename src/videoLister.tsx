@@ -55,7 +55,7 @@ const generateVideoData = (items: any[], listId: string): videosArrayType => ite
   });
 
 const API_KEY = process.env.REACT_APP_YT_API_KEY
-const playlistId = {
+export const playlistId = {
   VASPRED: "PLfCg3yltQMK6xXRrxgvgK8PPUB0qffzdZ",
   JANOSEV: "PLfCg3yltQMK6juwGjWbp07G_Ln1LqdTz1"
 }
