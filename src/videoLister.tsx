@@ -20,14 +20,18 @@ export default function useVideoLister(
   }, [setVasPredVideos, setJanosEvVideos])
 }
 
-const generateVideoData = (items: any[], listId: string): videosArrayType => items.map((item: any) => {
-  const title = item.snippet.title.replace(/^\d{4}\.\d{2}\.\d{2}\.?\s*/, "")
-  const videoId = item.snippet.resourceId.videoId
-  const videoLink = `https://www.youtube.com/watch?v=${videoId}&list=${listId}`
-  const date = new Date(Date.parse(item.snippet.publishedAt))
+const generateVideoData = (items: any[], listId: string): videosArrayType => items
+  .filter((item: any) => !item.status || item.status.privacyStatus === "public")
+  .slice(0, 3)
+  .map((item: any) => {
+    const title = item.snippet.title.replace(/^\d{4}\.\d{2}\.\d{2}\.?\s*/, "")
+    const videoId = item.snippet.resourceId.videoId
+    const videoLink = `https://www.youtube.com/watch?v=${videoId}&list=${listId}`
+    const publishedAt = item.contentDetails?.videoPublishedAt || item.snippet.publishedAt
+    const date = new Date(Date.parse(publishedAt))
 
-  return {title, date, videoLink, videoId}
-});
+    return {title, date, videoLink, videoId}
+  });
 
 const API_KEY = process.env.REACT_APP_YT_API_KEY
 const playlistId = {
@@ -37,17 +41,17 @@ const playlistId = {
 
 const vasPredVideosReq = () => axios.get("https://www.googleapis.com/youtube/v3/playlistItems", {
   params: {
-    part: "snippet",
+    part: "snippet,contentDetails,status",
     playlistId: playlistId.VASPRED,
-    maxResults: 3,
+    maxResults: 10,
     key: API_KEY
   }
 })
 const janosEvVideosReq = () => axios.get("https://www.googleapis.com/youtube/v3/playlistItems", {
   params: {
-    part: "snippet",
+    part: "snippet,contentDetails,status",
     playlistId: playlistId.JANOSEV,
-    maxResults: 3,
+    maxResults: 10,
     key: API_KEY
   }
 })
