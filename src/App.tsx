@@ -2,7 +2,7 @@
 // noinspection ES6UnusedImports,DuplicatedCode
 
 import React, {useState} from 'react'
-import {BrowserRouter as Router, Link, Route, Switch} from 'react-router-dom';
+import {BrowserRouter as Router, Link, Route, Switch, useLocation} from 'react-router-dom';
 import {useMediaQuery} from 'react-responsive'
 import * as Util from "./util"
 import useVideoLister, {playlistId} from "./videoLister"
@@ -34,20 +34,22 @@ function App() {
 }
 
 function Layout() {
+  const location = useLocation();
+  const isHome = location.pathname === "/";
+
   return (
     <>
       <header>
         <UpperHeader/>
         <LowerHeader/>
       </header>
-      <main className={"main"}>
-        <div className={"main-wrapper"}>
-          <AlkalmakBox/>
-          <LeftSidebar/>
-          <div className={"center"}>
-            <Switch>
-              <Route path={"/"} exact render={() => <JoHirFolyoiratTeaser/>} />
 
+      {!isHome && <SlimAlkalmakBar/>}
+
+      <main className={"main"}>
+        {isHome ? <HomePage/> : (
+          <div className={"content-wrapper"}>
+            <Switch>
               <Route path={"/rolunk/kikvagyunk"} exact component={KikVagyunk} />
               <Route path={"/rolunk/hitvallas"} exact component={Hitvallas} />
 
@@ -62,14 +64,19 @@ function Layout() {
 
               <Route component={NotFound}/>
             </Switch>
-
-            <Divider/>
-
-            <RightSidebarContents/>
           </div>
-        </div>
+        )}
       </main>
     </>
+  );
+}
+
+function SlimAlkalmakBar() {
+  return (
+    <div className={"slim-alkalmak-bar"}>
+      <b>Istentisztelet</b> vasárnap 10:30 · <b>Ifi-alkalom</b> csütörtök 18:30 ·{" "}
+      <b>Bibliaóra</b> szombat 19:00 · <b>Biblia-kör</b> szerda 19:00
+    </div>
   );
 }
 
@@ -152,25 +159,19 @@ export type videosArrayType = {
   videoId: string,
 }[]
 
-function AlkalmakBox() {
+function AlkalmakBand() {
   return (
-    <div className={"gyuli-alk-wrapper"}>
-      Gyülekezeti alkalmak<br/>
-      <div className={"gyuli-alk"}>
-        <b>Istentisztelet</b><br/>
-        Vasárnap 10:30<br/>
-        <b>Ifi-alkalom</b><br/>
-        Csütörtök 18:30<br/>
-        <b>Bibliaóra</b><br/>
-        Szombat 19:00<br/>
-        <b>Biblia-kör</b><br/>
-        Szerda 19:00<br/>
-      </div>
+    <div className={"alkalmak-band"}>
+      <div className={"alkalmak-band-label"}>Gyülekezeti alkalmak</div>
+      <div className={"alkalmak-band-item"}><b>Istentisztelet</b>Vasárnap 10:30</div>
+      <div className={"alkalmak-band-item"}><b>Ifi-alkalom</b>Csütörtök 18:30</div>
+      <div className={"alkalmak-band-item"}><b>Bibliaóra</b>Szombat 19:00</div>
+      <div className={"alkalmak-band-item"}><b>Biblia-kör</b>Szerda 19:00</div>
     </div>
   );
 }
 
-function LeftSidebar() {
+function HomePage() {
   // noinspection JSUnusedLocalSymbols
   const [vasPredVideos, setVasPredVideos] = useState<videosArrayType>([])
   // noinspection JSUnusedLocalSymbols
@@ -181,101 +182,107 @@ function LeftSidebar() {
   const [playingId, setPlayingId] = useState<string | null>(null)
 
   return (
-    <aside className={"left-sidebar"}>
-      <div className={"vaspred-title"}>
-        <b>Vasárnapi prédikáció</b><br/>
-        igehirdető:<br/><span>Lee Daedoo pásztor</span>
+    <div className={"home-wrapper"}>
+      <AlkalmakBand/>
+
+      <div className={"home-row"}>
+        <div className={"home-col"}>
+          <div className={"vaspred-title"}>
+            <b>Vasárnapi prédikáció</b><br/>
+            igehirdető:<br/><span>Lee Daedoo pásztor</span>
+          </div>
+
+          <div className={"vaspred-wrapper"}>
+            {vasPredVideos.map(v => <YoutubeVideo title={v.title} date={v.date} link={v.videoLink} videoId={v.videoId}
+                                                   playingId={playingId} onPlay={() => setPlayingId(v.videoId)} key={v.videoId}/>)}
+          </div>
+          <a href={`https://www.youtube.com/playlist?list=${playlistId.VASPRED}`} target={"_blank"} rel={"noreferrer"}
+             className={"vaspred-channel-link"}>Több prédikáció a csatornán →</a>
+        </div>
+
+        <div className={"home-col"}>
+          <div className={"vaspred-title"}>
+            <b>János evangéliuma</b><br/>
+            igehirdető:<br/><span>Park Ock Soo</span>
+          </div>
+
+          <div className={"vaspred-wrapper"}>
+            {janosEvVideos.map(v => <YoutubeVideo title={v.title} date={v.date} link={v.videoLink} videoId={v.videoId}
+                                                   playingId={playingId} onPlay={() => setPlayingId(v.videoId)} key={v.videoId}/>)}
+          </div>
+          <a href={`https://www.youtube.com/playlist?list=${playlistId.JANOSEV}`} target={"_blank"} rel={"noreferrer"}
+             className={"vaspred-channel-link"}>Több rész a csatornán →</a>
+        </div>
       </div>
 
-      <div className={"vaspred-wrapper"}>
-        {vasPredVideos.map(v => <YoutubeVideo title={v.title} date={v.date} link={v.videoLink} videoId={v.videoId}
-                                               playingId={playingId} onPlay={() => setPlayingId(v.videoId)} key={v.videoId}/>)}
-      </div>
-      <a href={`https://www.youtube.com/playlist?list=${playlistId.VASPRED}`} target={"_blank"} rel={"noreferrer"}
-         className={"vaspred-channel-link"}>Több prédikáció a csatornán →</a>
-
-      <Divider />
-
-      <div className={"vaspred-title"}>
-        <b>János evangéliuma</b><br/>
-        igehirdető:<br/><span>Park Ock Soo</span>
+      <div className={"home-row"}>
+        <JoHirFolyoiratTeaser/>
+        <KonyvajanloBox/>
       </div>
 
-      <div className={"vaspred-wrapper"}>
-        {janosEvVideos.map(v => <YoutubeVideo title={v.title} date={v.date} link={v.videoLink} videoId={v.videoId}
-                                               playingId={playingId} onPlay={() => setPlayingId(v.videoId)} key={v.videoId}/>)}
+      <div className={"home-row home-row-secondary"}>
+        <PaxTvBox/>
+        <SolaRadioBox/>
       </div>
-      <a href={`https://www.youtube.com/playlist?list=${playlistId.JANOSEV}`} target={"_blank"} rel={"noreferrer"}
-         className={"vaspred-channel-link"}>Több rész a csatornán →</a>
-
-      <Divider />
-
-      <div className={"vaspred-title"}>
-        <b>Pax TV - Gospel Cafe</b><br />
-        <iframe
-          width="100%"
-          src="https://www.youtube.com/embed/VguWn9Bz58U?controls=0"
-          title="YouTube video player"
-          frameBorder="0"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-          allowFullScreen
-          style={{
-            paddingTop: ".5rem"
-          }}
-        />
-      </div>
-    </aside>
+    </div>
   );
 }
 
-function RightSidebarContents() {
+function PaxTvBox() {
   return (
-    <>
-      <div className={"rightside-links"} style={{marginBottom:".5rem"}}>
-        <img src={rsli.paxtv} alt={"Pax TV"} title={"Pax TV"}/>
-        <div>
-          <div>
-            <b>Jó Hír</b> a Pax TV-n
-          </div>
-          <Divider />
-          <div>
-            Hétfő <b>20:00</b>
-          </div>
-          <div>
-            Szerda <b>16:30</b>
-          </div>
-        </div>
+    <div className={"vaspred-title"}>
+      <b>Pax TV - Gospel Cafe</b><br />
+      <iframe
+        width="100%"
+        src="https://www.youtube.com/embed/VguWn9Bz58U?controls=0"
+        title="YouTube video player"
+        frameBorder="0"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+        allowFullScreen
+        style={{
+          paddingTop: ".5rem"
+        }}
+      />
+      <div className={"pax-tv-schedule"}>
+        Hétfő <b>20:00</b> · Szerda <b>16:30</b>
       </div>
-      <div className={"rightside-links"}>
-        <img src={rsli.solaradio} alt={"Sola Rádió"} title={"Sola Rádió"}/>
-        <div>
-          <div>
-            <b>Jó Hír</b> a Sola Rádión
-          </div>
-          <Divider />
-          <div>
-            Csütörtök <b>16:05</b>
-          </div>
-          <div>
-            Vasárnap <b>13:05</b>
-          </div>
-        </div>
-      </div>
+    </div>
+  );
+}
 
-      <Divider />
-
-      <div className={"konyvajanlo"}>
-        <b>Könyvajánló</b><br/>
-        Park Ock Soo: A bűnbocsánat és az újjászületés titka<br/>
+function SolaRadioBox() {
+  return (
+    <div className={"rightside-links"}>
+      <img src={rsli.solaradio} alt={"Sola Rádió"} title={"Sola Rádió"}/>
+      <div>
         <div>
-          <img src={bookImage} alt={"Könyvajánló"} />
-          <i>A bűnbocsánat Isten legnagyobb ajándéka. Az ember a bűn miatt eltávolodott Istentől, ezért szégyennel,
-            fájdalommal és félelemmel kell küzdenie a sötétségben, ahelyett, hogy igazi örömben, boldogságban és
-            áldásban élne. Mindez a bűn megbocsátásával helyreállítható. A bűnbocsánat világos igazságát a Biblia titka
-            rejti.</i>
+          <b>Jó Hír</b> a Sola Rádión
+        </div>
+        <Divider />
+        <div>
+          Csütörtök <b>16:05</b>
+        </div>
+        <div>
+          Vasárnap <b>13:05</b>
         </div>
       </div>
-    </>
+    </div>
+  );
+}
+
+function KonyvajanloBox() {
+  return (
+    <div className={"konyvajanlo"}>
+      <b>Könyvajánló</b><br/>
+      Park Ock Soo: A bűnbocsánat és az újjászületés titka<br/>
+      <div>
+        <img src={bookImage} alt={"Könyvajánló"} />
+        <i>A bűnbocsánat Isten legnagyobb ajándéka. Az ember a bűn miatt eltávolodott Istentől, ezért szégyennel,
+          fájdalommal és félelemmel kell küzdenie a sötétségben, ahelyett, hogy igazi örömben, boldogságban és
+          áldásban élne. Mindez a bűn megbocsátásával helyreállítható. A bűnbocsánat világos igazságát a Biblia titka
+          rejti.</i>
+      </div>
+    </div>
   );
 }
 

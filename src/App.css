@@ -138,59 +138,89 @@ a {
     place-items: center;
     flex-grow: 1;
 }
-.main-wrapper {
-    display: grid;
-    --aside-width: 16.5rem;
-    grid-template-columns: var(--aside-width) 1fr;
-    grid-template-rows: auto 1fr;
-    grid-template-areas:
-        "alkalmak center"
-        "sidebar  center";
-    row-gap: .8rem;
-    align-items: start;
+
+/* Homepage hub layout */
+.home-wrapper {
     width: 85%;
     max-width: 1600px;
-    height: 100%;
+    padding: 1.5rem 0 2rem;
 }
-.left-sidebar {
-    grid-area: sidebar;
-    padding: 0 1rem .8rem 0;
+.home-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin-top: 1.5rem;
 }
-@media screen and (min-width: 961px) {
-    .center > .rightside-links,
-    .center > .konyvajanlo {
-        margin-left: 1rem;
-    }
+.home-row-secondary {
+    font-size: .95em;
 }
-.center {
-    grid-area: center;
-    border-left: 2px solid #e3e3e3;
+.home-row-secondary .rightside-links {
+    justify-content: center;
+    gap: 1.5rem;
 }
-
-.gyuli-alk-wrapper {
-    grid-area: alkalmak;
-    margin: .8rem 1rem 0 0;
-    padding: .5rem;
-    border: 1px solid #e3e3e3;
-    font-size: 1.5rem;
-    color: rgb(3,89,176);
-}
-.gyuli-alk {
-    margin-top: .2rem;
-    color: black;
-    font-size: 1.25rem;
-    padding: 0 .2rem .2rem;
-}
-.gyuli-alk > b {
-    color: brown;
-    font-size: 1.4rem;
-}
-
-.center, .left-sidebar {
+.home-col {
     display: flex;
     flex-direction: column;
     min-width: 0;
 }
+
+.alkalmak-band {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: start;
+    column-gap: 2.5rem;
+    row-gap: .3rem;
+    padding-bottom: 1.3rem;
+    border-bottom: 2px solid #e3e3e3;
+}
+.alkalmak-band-label {
+    width: 100%;
+    text-align: center;
+    color: rgb(3,89,176);
+    font-weight: bold;
+    font-size: 1.5rem;
+    margin-bottom: .3rem;
+}
+.alkalmak-band-item {
+    text-align: center;
+    font-size: 1.3rem;
+    color: black;
+}
+.alkalmak-band-item > b {
+    display: block;
+    color: brown;
+    font-size: 1.5rem;
+}
+
+/* Single-column content pages */
+.content-wrapper {
+    width: 100%;
+    max-width: 50rem;
+    padding: 1.8rem 1.2rem;
+}
+
+.slim-alkalmak-bar {
+    background: #f6f2f2;
+    border-bottom: 1px solid #e3e3e3;
+    text-align: center;
+    font-size: 1.05rem;
+    color: #333;
+    padding: .55rem 1rem;
+}
+.slim-alkalmak-bar > b {
+    color: brown;
+}
+
+.pax-tv-schedule {
+    margin-top: .5rem;
+    font-size: 1.1rem;
+    color: black;
+}
+.pax-tv-schedule > b {
+    color: #0359b0;
+}
+
 .center-carousel img {
     padding: 0.5rem 1rem 0;
 }
@@ -438,7 +468,7 @@ ul {
         min-height: 5rem;
         padding: .8rem 1.2rem;
     }
-    .header1-wrapper, .header2-wrapper, .main-wrapper {
+    .header1-wrapper, .header2-wrapper, .home-wrapper {
         width: 100%;
     }
     .header2 {
@@ -469,17 +499,20 @@ ul {
         margin-top: .3rem;
     }
 
-    .main-wrapper {
+    .home-row {
         grid-template-columns: 1fr;
-        grid-template-areas:
-            "alkalmak"
-            "center"
-            "sidebar";
+        gap: 1rem;
     }
-
-    .center {border: none;}
-    .left-sidebar {padding: .8rem 0; margin-top: 1rem;}
-    .gyuli-alk-wrapper {margin: 0 0 0 0;}
+    .alkalmak-band {
+        column-gap: 1.5rem;
+    }
+    .content-wrapper {
+        padding: 1.2rem 1rem;
+    }
+    .slim-alkalmak-bar {
+        font-size: .85rem;
+        line-height: 1.6;
+    }
 
     .johir-folyoirat {
         font-size: 1.3rem;
