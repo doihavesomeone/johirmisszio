@@ -141,22 +141,52 @@ a {
 .main-wrapper {
     display: grid;
     --aside-width: 16.5rem;
-    grid-template-columns: var(--aside-width) 1fr var(--aside-width);
+    grid-template-columns: var(--aside-width) 1fr;
+    grid-template-rows: auto 1fr;
+    grid-template-areas:
+        "alkalmak center"
+        "sidebar  center";
+    row-gap: .8rem;
+    align-items: start;
     width: 85%;
     max-width: 1600px;
     height: 100%;
 }
-.left-sidebar, .right-sidebar {
-    height: 100%;
-    /*padding: .8rem 1rem;*/
+.left-sidebar {
+    grid-area: sidebar;
+    padding: 0 1rem .8rem 0;
 }
-.left-sidebar {padding: .8rem 1rem .8rem 0}
-.right-sidebar {padding: .8rem 0 .8rem 1rem}
+@media screen and (min-width: 961px) {
+    .center > .rightside-links,
+    .center > .konyvajanlo {
+        margin-left: 1rem;
+    }
+}
 .center {
-    border-right: 2px solid #e3e3e3;
+    grid-area: center;
     border-left: 2px solid #e3e3e3;
 }
-.center, .left-sidebar, .right-sidebar {
+
+.gyuli-alk-wrapper {
+    grid-area: alkalmak;
+    margin: .8rem 1rem 0 0;
+    padding: .5rem;
+    border: 1px solid #e3e3e3;
+    font-size: 1.5rem;
+    color: rgb(3,89,176);
+}
+.gyuli-alk {
+    margin-top: .2rem;
+    color: black;
+    font-size: 1.25rem;
+    padding: 0 .2rem .2rem;
+}
+.gyuli-alk > b {
+    color: brown;
+    font-size: 1.4rem;
+}
+
+.center, .left-sidebar {
     display: flex;
     flex-direction: column;
     min-width: 0;
@@ -272,24 +302,6 @@ a {
 }
 .brown-btn:active {
     border-width: 2px;
-}
-
-.gyuli-alk-wrapper {
-    padding: .5rem;
-    border: 1px solid #e3e3e3;
-    font-size: 1.5rem;
-    color: rgb(3,89,176);
-}
-.gyuli-alk {
-    margin-top: .2rem;
-    /*border: 1px solid #e3e3e3;*/
-    color: black;
-    font-size: 1.25rem;
-    padding: 0 .2rem .2rem;
-}
-.gyuli-alk > b {
-    color: brown;
-    font-size: 1.4rem;
 }
 
 .rightside-links {
@@ -459,11 +471,15 @@ ul {
 
     .main-wrapper {
         grid-template-columns: 1fr;
+        grid-template-areas:
+            "alkalmak"
+            "center"
+            "sidebar";
     }
 
-    .center {border: none; order: 1;}
-    .left-sidebar {order: 2; padding: .8rem 0; margin-top: 1rem;}
-    .right-sidebar {order: 3; padding: .8rem 0; margin-top: 1rem;}
+    .center {border: none;}
+    .left-sidebar {padding: .8rem 0; margin-top: 1rem;}
+    .gyuli-alk-wrapper {margin: 0 0 0 0;}
 
     .johir-folyoirat {
         font-size: 1.3rem;

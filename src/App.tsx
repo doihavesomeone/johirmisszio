@@ -28,35 +28,25 @@ import Szeminarium from "./pages/szeminarium/Szeminarium";
 function App() {
   return (
     <Router>
+      <Layout/>
+    </Router>
+  );
+}
+
+function Layout() {
+  return (
+    <>
       <header>
         <UpperHeader/>
         <LowerHeader/>
       </header>
       <main className={"main"}>
         <div className={"main-wrapper"}>
+          <AlkalmakBox/>
           <LeftSidebar/>
           <div className={"center"}>
             <Switch>
-              <Route path={"/"} exact render={() =>
-                <>
-                  <Divider/>
-
-                  <div
-                    className={"johir-folyoirat"}
-                  >
-                    <img alt={"JÓ HÍR Folyóirat"} src={johirFolyoiratImg}/>
-                    <Link to={"/johirfolyoirat"} className={"folyoirat-btn brown-btn"}>
-                      <b>JÓ HÍR</b> folyóirat
-                    </Link>
-
-                    <p>Amikor az Úr azt mondta a 38 éve betegen fekvő embernek: „Kelj fel, vedd ágyadat és járj!”
-                      – a 38 éve beteg magára tekintett. Önmaga szerint ő olyan ember volt, aki soha nem lesz képes
-                      lábra állni, de a szerető Jézus szempontjából egyáltalán nem ilyen volt. Már teljesen
-                      meggyógyult. Nos, azon a napon a 38 éve betegnek választania kellett: Vajon abban kell
-                      hinnie, ami Jézus szemével volt látható, és amit Jézus mondott? Vagy a saját tapasztalata és
-                      látása alapján hozott döntésében kell hinnie?</p>
-                  </div>
-                </>} />
+              <Route path={"/"} exact render={() => <JoHirFolyoiratTeaser/>} />
 
               <Route path={"/rolunk/kikvagyunk"} exact component={KikVagyunk} />
               <Route path={"/rolunk/hitvallas"} exact component={Hitvallas} />
@@ -72,11 +62,14 @@ function App() {
 
               <Route component={NotFound}/>
             </Switch>
+
+            <Divider/>
+
+            <RightSidebarContents/>
           </div>
-          <RightSidebar/>
         </div>
       </main>
-    </Router>
+    </>
   );
 }
 
@@ -115,7 +108,6 @@ function LowerHeader() {
         <Link to={"/bizonysagtetelek"}>Bizonyságtételek</Link>
         <Link to={"/szeminariumok"}>Szemináriumok</Link>
       </DropdownLink>
-      <JHMLink text={"International Youth Fellowship"} href={"/iyf"}/>
       <JHMLink text={"Gracias Kórus"} href={"/graciaskorus"}/>
       <JHMLink text={"Kapcsolat"} href={"/kapcsolat"}/>
     </nav>
@@ -159,6 +151,24 @@ export type videosArrayType = {
   videoLink: string,
   videoId: string,
 }[]
+
+function AlkalmakBox() {
+  return (
+    <div className={"gyuli-alk-wrapper"}>
+      Gyülekezeti alkalmak<br/>
+      <div className={"gyuli-alk"}>
+        <b>Istentisztelet</b><br/>
+        Vasárnap 10:30<br/>
+        <b>Ifi-alkalom</b><br/>
+        Csütörtök 18:30<br/>
+        <b>Bibliaóra</b><br/>
+        Szombat 19:00<br/>
+        <b>Biblia-kör</b><br/>
+        Szerda 19:00<br/>
+      </div>
+    </div>
+  );
+}
 
 function LeftSidebar() {
   // noinspection JSUnusedLocalSymbols
@@ -218,25 +228,9 @@ function LeftSidebar() {
   );
 }
 
-function RightSidebar() {
+function RightSidebarContents() {
   return (
-    <aside className={"right-sidebar"}>
-      <div className={"gyuli-alk-wrapper"}>
-        Gyülekezeti alkalmak<br/>
-        <div className={"gyuli-alk"}>
-          <b>Istentisztelet</b><br/>
-          Vasárnap 10:30<br/>
-          <b>Ifi-alkalom</b><br/>
-          Csütörtök 18:30<br/>
-          <b>Bibliaóra</b><br/>
-          Szombat 19:00<br/>
-          <b>Biblia-kör</b><br/>
-          Szerda 19:00<br/>
-        </div>
-      </div>
-
-      <Divider />
-
+    <>
       <div className={"rightside-links"} style={{marginBottom:".5rem"}}>
         <img src={rsli.paxtv} alt={"Pax TV"} title={"Pax TV"}/>
         <div>
@@ -281,7 +275,25 @@ function RightSidebar() {
             rejti.</i>
         </div>
       </div>
-    </aside>
+    </>
+  );
+}
+
+function JoHirFolyoiratTeaser() {
+  return (
+    <div className={"johir-folyoirat"}>
+      <img alt={"JÓ HÍR Folyóirat"} src={johirFolyoiratImg}/>
+      <Link to={"/johirfolyoirat"} className={"folyoirat-btn brown-btn"}>
+        <b>JÓ HÍR</b> folyóirat
+      </Link>
+
+      <p>Amikor az Úr azt mondta a 38 éve betegen fekvő embernek: „Kelj fel, vedd ágyadat és járj!”
+        – a 38 éve beteg magára tekintett. Önmaga szerint ő olyan ember volt, aki soha nem lesz képes
+        lábra állni, de a szerető Jézus szempontjából egyáltalán nem ilyen volt. Már teljesen
+        meggyógyult. Nos, azon a napon a 38 éve betegnek választania kellett: Vajon abban kell
+        hinnie, ami Jézus szemével volt látható, és amit Jézus mondott? Vagy a saját tapasztalata és
+        látása alapján hozott döntésében kell hinnie?</p>
+    </div>
   );
 }
 
