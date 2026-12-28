@@ -343,6 +343,8 @@ a {
     display: flex;
     align-items: center;
     justify-content: space-between;
+    text-decoration: none;
+    cursor: pointer;
 }
 .rightside-links > img {
     width: 4rem;

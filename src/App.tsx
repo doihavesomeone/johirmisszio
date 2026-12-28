@@ -252,7 +252,7 @@ function PaxTvBox() {
 
 function SolaRadioBox() {
   return (
-    <div className={"rightside-links"}>
+    <a className={"rightside-links"} href={"https://solaradio.hu/"} target={"_blank"} rel={"noreferrer"}>
       <img src={rsli.solaradio} alt={"Sola Rádió"} title={"Sola Rádió"}/>
       <div>
         <div>
@@ -266,7 +266,7 @@ function SolaRadioBox() {
           Vasárnap <b>13:05</b>
         </div>
       </div>
-    </div>
+    </a>
   );
 }
 
