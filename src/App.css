@@ -262,6 +262,15 @@ a {
     font-size: 1.5rem;
     color: rgb(3,89,176);
 }
+.contact-compact-lines {
+    font-size: 1rem;
+    color: black;
+    line-height: 1.6;
+    margin: .3rem 0 .6rem;
+}
+.contact-compact iframe {
+    border-radius: 4px;
+}
 .vaspred-title > span {
     color: brown;
 }
