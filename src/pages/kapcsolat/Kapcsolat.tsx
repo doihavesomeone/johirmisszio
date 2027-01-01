@@ -58,7 +58,7 @@ export function ContactInfo({compact = false}: { compact?: boolean }) {
     return (
       <>
         <div className={"contactbox"}>Cím: <b>1147 Budapest, Ilosvai Selymes utca 110.</b></div>
-        <div className={"contactbox"}>Telefonszám: <b>+36 30 407 7034</b></div>
+        <div className={"contactbox"}>Telefonszám: <b>+36 20 269 5623</b></div>
         <div className={"contactbox"}>E-mail cím: <b>ddlee@goodnews.or.kr</b></div>
 
         <div className={"contactbox"}>
@@ -81,7 +81,7 @@ export function ContactInfo({compact = false}: { compact?: boolean }) {
       <div className={"home-box-title"}>Elérhetőség</div>
       <div className={"contact-compact-lines"}>
         <div>Cím: <b>1147 Budapest, Ilosvai Selymes utca 110.</b></div>
-        <div>Telefonszám: <b>+36 30 407 7034</b></div>
+        <div>Telefonszám: <b>+36 20 269 5623</b></div>
         <div>E-mail cím: <b>ddlee@goodnews.or.kr</b></div>
       </div>
       <iframe
