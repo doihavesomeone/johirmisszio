@@ -188,17 +188,13 @@ function HomePage() {
             testvéri szeretetre vágysz, nálunk megtalálod a helyed.
           </p>
           <Link to={"/rolunk/kikvagyunk"} className={"vaspred-channel-link"}>Bővebben a gyülekezetről →</Link>
+
+          <ContactInfo compact/>
         </div>
 
         <div className={"home-col"}>
           <VideoListBox title={"Vasárnapi prédikáció"} igehirdeto={"Lee Daedoo pásztor"} videos={vasPredVideos}
                         listId={playlistId.VASPRED} linkLabel={"Több prédikáció a csatornán →"}/>
-        </div>
-      </div>
-
-      <div className={"home-row"}>
-        <div className={"home-col"}>
-          <ContactInfo compact/>
         </div>
       </div>
     </div>
