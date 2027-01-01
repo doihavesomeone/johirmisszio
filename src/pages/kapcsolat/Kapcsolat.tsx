@@ -77,8 +77,8 @@ export function ContactInfo({compact = false}: { compact?: boolean }) {
   }
 
   return (
-    <div className={"vaspred-title contact-compact"}>
-      <b>Elérhetőség</b>
+    <div className={"home-box contact-compact"}>
+      <div className={"home-box-title"}>Elérhetőség</div>
       <div className={"contact-compact-lines"}>
         <div>Cím: <b>1147 Budapest, Ilosvai Selymes utca 110.</b></div>
         <div>Telefonszám: <b>+36 30 407 7034</b></div>
@@ -87,7 +87,6 @@ export function ContactInfo({compact = false}: { compact?: boolean }) {
       <iframe
         src={MAP_EMBED_SRC}
         width="100%"
-        height={160}
         style={{"border": 0}}
         allowFullScreen={false}
         loading="lazy"

@@ -158,10 +158,48 @@ a {
     justify-content: center;
     gap: 1.5rem;
 }
-.home-col {
+.home-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    grid-template-areas: "intro video" "contact video";
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+}
+.home-grid > .home-intro { grid-area: intro; }
+.home-grid > .video-list-box { grid-area: video; }
+.home-grid > .contact-compact { grid-area: contact; }
+.home-box {
+    padding: .8rem 1rem;
+    border: 1px solid #e3e3e3;
+}
+.home-box-title {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: rgb(3,89,176);
+    margin-bottom: .3rem;
+}
+.home-box-subtitle {
+    font-size: 1.2rem;
+    color: rgb(3,89,176);
+}
+.home-box-subtitle > span {
+    color: brown;
+}
+.video-list-box {
     display: flex;
     flex-direction: column;
-    min-width: 0;
+    align-items: stretch;
+}
+.video-list-box > .vaspred-wrapper {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+.home-intro > p {
+    font-size: 1.2rem;
+    line-height: 1.45;
 }
 
 .alkalmak-band {
@@ -262,16 +300,21 @@ a {
     font-size: 1.5rem;
     color: rgb(3,89,176);
 }
+/* The map grows to fill whatever height the video column leaves, so both columns end level at any width. */
 .contact-compact {
-    margin-top: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
 }
 .contact-compact-lines {
-    font-size: 1rem;
+    font-size: 1.1rem;
     color: black;
     line-height: 1.6;
     margin: .3rem 0 .6rem;
 }
 .contact-compact iframe {
+    flex: 1 0 150px;
+    min-height: 0;
     border-radius: 4px;
 }
 .vaspred-title > span {
@@ -475,6 +518,21 @@ ul {
     list-style-type: circle;
 }
 
+/* Narrow desktop / tablet: the video is short here, so the left column is tightened to match it */
+@media screen and (min-width: 961px) and (max-width: 1280px) {
+    .home-intro > p {
+        font-size: 1.05rem;
+        line-height: 1.35;
+    }
+    .contact-compact-lines {
+        font-size: 1rem;
+        line-height: 1.45;
+    }
+    .contact-compact iframe {
+        flex-basis: 120px;
+    }
+}
+
 /* MOBILE VIEW / MOBIL KINÉZET */
 @media screen and (max-width: 960px) {
     .header1 {
@@ -516,6 +574,18 @@ ul {
     .home-row {
         grid-template-columns: 1fr;
         gap: 1rem;
+    }
+    .home-wrapper {
+        padding: 1.2rem 1rem;
+    }
+    .home-grid {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: none;
+        grid-template-areas: "intro" "video" "contact";
+        gap: 1rem;
+    }
+    .contact-compact iframe {
+        flex-basis: 220px;
     }
     .alkalmak-band {
         column-gap: 1.5rem;

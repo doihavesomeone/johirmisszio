@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-unused-vars, jsx-a11y/anchor-is-valid, react/jsx-no-target-blank */
 // noinspection ES6UnusedImports,DuplicatedCode
 
-import React, {useEffect, useState} from 'react'
+import React, {useState} from 'react'
 import {BrowserRouter as Router, Link, Route, Switch, useLocation} from 'react-router-dom';
 import {useMediaQuery} from 'react-responsive'
 import * as Util from "./util"
@@ -177,25 +177,21 @@ function HomePage() {
     <div className={"home-wrapper"}>
       <AlkalmakBand/>
 
-      <div className={"home-row"}>
-        <div className={"home-col"}>
-          <div className={"vaspred-title"}>
-            <b>Bemutatkozó</b>
-          </div>
+      <div className={"home-grid"}>
+        <div className={"home-box home-intro"}>
+          <div className={"home-box-title"}>Bemutatkozó</div>
           <p>
             Gyülekezetünk 1996 óta szolgál Budapesten: mára egy családias, egyre nemzetközibb közösséggé
             nőttünk, ahol az igehirdetés és az Evangélium hirdetése áll a középpontban. Ha lelki otthonra és
             testvéri szeretetre vágysz, nálunk megtalálod a helyed.
           </p>
           <Link to={"/rolunk/kikvagyunk"} className={"vaspred-channel-link"}>Bővebben a gyülekezetről →</Link>
-
-          <ContactInfo compact/>
         </div>
 
-        <div className={"home-col"}>
-          <VideoListBox title={"Vasárnapi prédikáció"} igehirdeto={"Lee Daedoo pásztor"} videos={vasPredVideos}
-                        listId={playlistId.VASPRED} linkLabel={"Több prédikáció a csatornán →"}/>
-        </div>
+        <VideoListBox title={"Vasárnapi prédikáció"} igehirdeto={"Lee Daedoo pásztor"} videos={vasPredVideos}
+                      listId={playlistId.VASPRED} linkLabel={"Több prédikáció a csatornán →"}/>
+
+        <ContactInfo compact/>
       </div>
     </div>
   );
@@ -204,39 +200,33 @@ function HomePage() {
 export function VideoListBox({title, igehirdeto, videos, listId, linkLabel}: {
   title: string, igehirdeto: string, videos: videosArrayType, listId: string, linkLabel: string
 }) {
-  const [playingId, setPlayingId] = useState<string | null>(null)
-
-  useEffect(() => {
-    if (playingId === null && videos.length > 0) {
-      setPlayingId(videos[0].videoId)
-    }
-  }, [videos, playingId])
+  const [clickedId, setClickedId] = useState<string | null>(null)
+  const playingId = clickedId ?? videos[0]?.videoId ?? null
 
   return (
-    <>
-      <div className={"vaspred-title"}>
-        <b>{title}</b><br/>
-        igehirdető:<br/><span>{igehirdeto}</span>
-      </div>
+    <div className={"home-box video-list-box"}>
+      <div className={"home-box-title"}>{title}</div>
+      <div className={"home-box-subtitle"}>igehirdető: <span>{igehirdeto}</span></div>
 
       <div className={"vaspred-wrapper"}>
         {videos.map(v => <YoutubeVideo title={v.title} date={v.date} link={v.videoLink} videoId={v.videoId}
-                                       playingId={playingId} onPlay={() => setPlayingId(v.videoId)} key={v.videoId}/>)}
+                                       playingId={playingId} autoplay={clickedId === v.videoId}
+                                       onPlay={() => setClickedId(v.videoId)} key={v.videoId}/>)}
       </div>
       <a href={`https://www.youtube.com/playlist?list=${listId}`} target={"_blank"} rel={"noreferrer"}
          className={"vaspred-channel-link"}>{linkLabel}</a>
-    </>
+    </div>
   );
 }
 
-function YoutubeVideo(props: { title: string, date: Date, link: string, videoId: string, playingId: string | null, onPlay: () => void }) {
+function YoutubeVideo(props: { title: string, date: Date, link: string, videoId: string, playingId: string | null, autoplay: boolean, onPlay: () => void }) {
   const dateHunString = Util.dateToHuString(props.date)
 
   if (props.playingId === props.videoId) {
     return <div className={"vaspred-video-embed"}>
       <div className={"vaspred-embed-wrapper"}>
         <iframe
-          src={`https://www.youtube.com/embed/${props.videoId}?autoplay=1`}
+          src={`https://www.youtube.com/embed/${props.videoId}${props.autoplay ? "?autoplay=1" : ""}`}
           title={props.title}
           frameBorder="0"
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
