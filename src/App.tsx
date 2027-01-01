@@ -6,6 +6,7 @@ import {BrowserRouter as Router, Link, Route, Switch, useLocation} from 'react-r
 import {useMediaQuery} from 'react-responsive'
 import * as Util from "./util"
 import useVideoLister, {playlistId} from "./videoLister"
+import {alkalmak} from "./alkalmak"
 
 import './App.css';
 
@@ -35,6 +36,7 @@ function App() {
 function Layout() {
   const location = useLocation();
   const isHome = location.pathname === "/";
+  const isContact = location.pathname.replace(/\/$/, "") === "/kapcsolat";
 
   return (
     <>
@@ -43,11 +45,11 @@ function Layout() {
         <LowerHeader/>
       </header>
 
-      {!isHome && <SlimAlkalmakBar/>}
+      {!isHome && !isContact && <SlimAlkalmakBar/>}
 
       <main className={"main"}>
         {isHome ? <HomePage/> : (
-          <div className={"content-wrapper"}>
+          <div className={isContact ? "home-wrapper" : "content-wrapper"}>
             <Switch>
               <Route path={"/rolunk/kikvagyunk"} exact component={KikVagyunk} />
               <Route path={"/rolunk/hitvallas"} exact component={Hitvallas} />
@@ -74,8 +76,9 @@ function Layout() {
 function SlimAlkalmakBar() {
   return (
     <div className={"slim-alkalmak-bar"}>
-      <b>Istentisztelet</b> vasárnap 10:30 · <b>Ifi-alkalom</b> csütörtök 18:30 ·{" "}
-      <b>Bibliaóra</b> szombat 19:00 · <b>Biblia-kör</b> szerda 19:00
+      {alkalmak.map((a, i) => <React.Fragment key={a.nev}>
+        {i > 0 && " · "}<b>{a.nev}</b> {a.nap.toLowerCase()} {a.ido}
+      </React.Fragment>)}
     </div>
   );
 }
@@ -157,10 +160,7 @@ function AlkalmakBand() {
   return (
     <div className={"alkalmak-band"}>
       <div className={"alkalmak-band-label"}>Gyülekezeti alkalmak</div>
-      <div className={"alkalmak-band-item"}><b>Istentisztelet</b>Vasárnap 10:30</div>
-      <div className={"alkalmak-band-item"}><b>Ifi-alkalom</b>Csütörtök 18:30</div>
-      <div className={"alkalmak-band-item"}><b>Bibliaóra</b>Szombat 19:00</div>
-      <div className={"alkalmak-band-item"}><b>Biblia-kör</b>Szerda 19:00</div>
+      {alkalmak.map(a => <div className={"alkalmak-band-item"} key={a.nev}><b>{a.nev}</b>{a.nap} {a.ido}</div>)}
     </div>
   );
 }
@@ -191,7 +191,7 @@ function HomePage() {
         <VideoListBox title={"Vasárnapi prédikáció"} igehirdeto={"Lee Daedoo pásztor"} videos={vasPredVideos}
                       listId={playlistId.VASPRED} linkLabel={"Több prédikáció a csatornán →"}/>
 
-        <ContactInfo compact/>
+        <ContactInfo/>
       </div>
     </div>
   );

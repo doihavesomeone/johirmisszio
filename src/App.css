@@ -145,19 +145,6 @@ a {
     max-width: 1600px;
     padding: 1.5rem 0 2rem;
 }
-.home-row {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 1.5rem;
-    margin-top: 1.5rem;
-}
-.home-row-secondary {
-    font-size: .95em;
-}
-.home-row-secondary .rightside-links {
-    justify-content: center;
-    gap: 1.5rem;
-}
 .home-grid {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -250,14 +237,6 @@ a {
     color: brown;
 }
 
-.pax-tv-schedule {
-    margin-top: .5rem;
-    font-size: 1.1rem;
-    color: black;
-}
-.pax-tv-schedule > b {
-    color: #0359b0;
-}
 
 .center-carousel img {
     padding: 0.5rem 1rem 0;
@@ -306,7 +285,7 @@ a {
     flex-direction: column;
     align-items: flex-start;
 }
-.contact-compact-lines {
+.contact-compact > .contact-lines {
     font-size: 1.1rem;
     color: black;
     line-height: 1.6;
@@ -389,56 +368,7 @@ a {
     border-width: 2px;
 }
 
-.rightside-links {
-    padding: .5rem;
-    border: 1px solid #e3e3e3;
-    font-size: 1.2rem;
-    color: black;
-    text-align: right;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    text-decoration: none;
-    cursor: pointer;
-}
-.rightside-links > img {
-    width: 4rem;
-}
-.rightside-links > div > div > b{
-    color: #0359b0;
-}
-.rightside-links > div {
-    display: flex;
-    justify-content: flex-end;
-    align-items: center;
-    flex-direction: column;
-}
-.rightside-links > div > .divider {
-    margin: 0.15rem 0;
-}
 
-.konyvajanlo {
-    padding: .5rem;
-    border: 1px solid #e3e3e3;
-    color: black;
-    font-size: 1.2rem;
-}
-.konyvajanlo > b {
-    color: brown;
-    font-size: 1.5rem;
-}
-.konyvajanlo > div {
-    text-align: justify;
-    font-size: 1.05rem;
-    margin-top: .5rem
-}
-.konyvajanlo > div > img {
-    width: 5rem;
-    float: left;
-    padding-right: 1rem;
-    padding-bottom: 1rem;
-    box-sizing: content-box;
-}
 
 .pad-1 {
     padding: 1rem;
@@ -524,7 +454,7 @@ ul {
         font-size: 1.05rem;
         line-height: 1.35;
     }
-    .contact-compact-lines {
+    .contact-compact > .contact-lines {
         font-size: 1rem;
         line-height: 1.45;
     }
@@ -571,10 +501,6 @@ ul {
         margin-top: .3rem;
     }
 
-    .home-row {
-        grid-template-columns: 1fr;
-        gap: 1rem;
-    }
     .home-wrapper {
         padding: 1.2rem 1rem;
     }
