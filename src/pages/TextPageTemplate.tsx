@@ -1,5 +1,8 @@
 import React from 'react';
 
+// Short numbered lines such as "2. A Szentháromság" are the subheadings of the longer texts
+const NUMBERED_HEADING = /^\d+\. .{1,50}$/
+
 export default function TextPageTemplate(props: TextPageProps) {
   return (
     <div className={"pad-1 textpagetemplate"}>
@@ -15,7 +18,9 @@ export default function TextPageTemplate(props: TextPageProps) {
 
       <div className={"title"}>{props.title}</div>
 
-      {props.paragraphs.map((e, elN) => <p key={`${props.id}_pg_${elN}`}>{e}</p>)}
+      {props.paragraphs.map((e, elN) => NUMBERED_HEADING.test(e)
+        ? <h2 className={"text-heading"} key={`${props.id}_pg_${elN}`}>{e}</h2>
+        : <p key={`${props.id}_pg_${elN}`}>{e}</p>)}
 
       {props.children}
     </div>

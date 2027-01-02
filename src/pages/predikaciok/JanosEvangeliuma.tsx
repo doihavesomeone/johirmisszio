@@ -14,7 +14,7 @@ export default function JanosEvangeliuma() {
   return (
     <div className={"pad-1"}>
       <VideoListBox title={"János evangéliuma"} igehirdeto={"Park Ock Soo"} videos={janosEvVideos}
-                    listId={playlistId.JANOSEV} linkLabel={"Több rész a csatornán →"}/>
+                    listId={playlistId.JANOSEV} linkLabel={"Több rész a csatornán"}/>
     </div>
   )
 }

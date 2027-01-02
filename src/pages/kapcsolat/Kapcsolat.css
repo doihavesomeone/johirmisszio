@@ -73,6 +73,9 @@
         grid-template-areas: "details" "times" "map" "pax" "sola";
         gap: 1rem;
     }
+    .contact-details > .contact-lines {
+        font-size: 1.1rem;
+    }
     .contact-map {
         min-height: 0;
         height: 20rem;

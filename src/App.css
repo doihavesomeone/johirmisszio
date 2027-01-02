@@ -1,6 +1,6 @@
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&display=swap');
-
 :root {
+    --heading-font: 'Cabinet Grotesk', 'Helvetica Neue', Arial, sans-serif;
+    --text-font: 'Switzer', 'Helvetica Neue', Arial, sans-serif;
     --blue-gradient: linear-gradient(180deg, rgba(4,215,208,1) 0%, rgba(3,89,176,1) 95%);
     --blue-diag-gradient: linear-gradient(135deg, rgba(4,215,208,1) 0%, rgba(3,89,176,1) 95%);
 }
@@ -12,8 +12,20 @@ html, body, #root {
     max-width: 100%;
 }
 
+/* Every size on the site is in rem; Switzer draws larger than its nominal size, so the base is scaled down. */
+html {
+    font-size: 84%;
+}
 body {
-    font-family: 'Cormorant Garamond', serif;
+    font-family: var(--text-font);
+}
+
+.logo-text, .title, .home-box-title, .alkalmak-band-label, .alkalmak-band-item > b,
+.slim-alkalmak-bar b, .book-title, .szem-title, .bt-part-title, .option > b, .text-heading {
+    font-family: var(--heading-font);
+    font-weight: 800;
+    letter-spacing: -.02em;
+    line-height: 1.1;
 }
 
 * {
@@ -56,9 +68,8 @@ body {
     height: 40%;
 }
 .logo-text {
-    font-size: 2rem;
+    font-size: 2.4rem;
     color: rgba(3,89,176,1);
-    font-weight: 600;
 }
 .logo-wrapper, .social-wrapper {
     height: 100%;
@@ -88,7 +99,7 @@ body {
 }
 
 .dropdown {
-    --width: 10rem;
+    --width: 13rem;
 
     position: absolute;
 
@@ -110,10 +121,6 @@ body {
     gap: 1rem;
 
     font-size: 1.2rem;
-
-    word-wrap: break-word;
-    word-break: break-word;
-    hyphens: auto;
 }
 .dropdown > * {
     text-align: center;
@@ -135,7 +142,9 @@ a {
 
 .main {
     display: grid;
-    place-items: center;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    justify-items: center;
     flex-grow: 1;
 }
 
@@ -161,10 +170,9 @@ a {
     border: 1px solid #e3e3e3;
 }
 .home-box-title {
-    font-size: 1.5rem;
-    font-weight: bold;
+    font-size: 2.15rem;
     color: rgb(3,89,176);
-    margin-bottom: .3rem;
+    margin-bottom: .45rem;
 }
 .home-box-subtitle {
     font-size: 1.2rem;
@@ -203,9 +211,8 @@ a {
     width: 100%;
     text-align: center;
     color: rgb(3,89,176);
-    font-weight: bold;
-    font-size: 1.5rem;
-    margin-bottom: .3rem;
+    font-size: 2.15rem;
+    margin-bottom: .5rem;
 }
 .alkalmak-band-item {
     text-align: center;
@@ -215,26 +222,35 @@ a {
 .alkalmak-band-item > b {
     display: block;
     color: brown;
-    font-size: 1.5rem;
+    font-size: 1.75rem;
+    letter-spacing: -.01em;
+    margin-bottom: .15rem;
 }
 
 /* Single-column content pages */
 .content-wrapper {
     width: 100%;
-    max-width: 50rem;
+    max-width: 52rem;
     padding: 1.8rem 1.2rem;
 }
 
 .slim-alkalmak-bar {
     background: #f6f2f2;
     border-bottom: 1px solid #e3e3e3;
-    text-align: center;
-    font-size: 1.05rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: .2rem 2rem;
+    font-size: 1.1rem;
     color: #333;
-    padding: .55rem 1rem;
+    padding: .6rem 1rem;
 }
-.slim-alkalmak-bar > b {
+.slim-alkalmak-bar > span {
+    white-space: nowrap;
+}
+.slim-alkalmak-bar b {
     color: brown;
+    letter-spacing: -.01em;
 }
 
 
@@ -242,18 +258,6 @@ a {
     padding: 0.5rem 1rem 0;
 }
 
-.johir-folyoirat {
-    position: relative;
-    font-size: 1.15vw;
-    text-align: justify;
-    padding: 0 1rem;
-}
-.johir-folyoirat > img {
-    float: left;
-    top: 0; left: 0;
-    margin-right: 1rem;
-    display: block;
-}
 /*.folyoirat-btn-wrapper {
     display: flex;
     justify-content: flex-end;
@@ -348,7 +352,7 @@ a {
 
 .vaspred-channel-link {
     display: inline-block;
-    font-size: .85rem;
+    font-size: 1.1rem;
     color: rgb(3,89,176);
     margin: .4rem 0 .5rem;
 }
@@ -393,10 +397,9 @@ a {
 }
 
 .title {
-    font-size: 2.2rem;
-    font-weight: bold;
+    font-size: 3rem;
     text-align: left;
-    margin-bottom: .5rem;
+    margin-bottom: .9rem;
 }
 .link-img {
     position: relative;
@@ -419,7 +422,13 @@ p {
 
 .textpagetemplate {
     font-size: 1.3rem;
-    text-align: justify;
+    line-height: 1.5;
+}
+
+.text-heading {
+    font-size: 1.75rem;
+    color: rgb(3,89,176);
+    margin: 1.6rem 0 .5rem;
 }
 
 .textpagetemplate > div.gradient-img-border {
@@ -477,7 +486,10 @@ ul {
         padding: 0 1.2rem;
     }
     .logo-text {
-        font-size: 1.4rem;
+        font-size: 1.85rem;
+    }
+    .title {
+        font-size: 2.6rem;
     }
     .header2-wrapper {
         row-gap: .7rem;
@@ -520,20 +532,22 @@ ul {
         padding: 1.2rem 1rem;
     }
     .slim-alkalmak-bar {
-        font-size: .85rem;
-        line-height: 1.6;
-    }
-
-    .johir-folyoirat {
-        font-size: 1.3rem;
-        text-align: left;
-    }
-
-    .textpagetemplate {
-        text-align: left;
+        font-size: .95rem;
+        column-gap: 1rem;
     }
 
     .title.iyf-title {
         white-space: normal;
+    }
+}
+
+@media screen and (max-width: 600px) {
+    /* Beside the title instead of above it, where it left an empty half-screen (the width is set inline) */
+    .tpt-air, .tpt-ail {
+        width: 7.5rem !important;
+        margin-left: 1rem;
+    }
+    .tpt-ail {
+        margin: 0 1rem 0 0;
     }
 }

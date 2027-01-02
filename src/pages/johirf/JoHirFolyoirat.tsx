@@ -25,8 +25,7 @@ export default function JoHirFolyoirat() {
             >
               <b style={isActive ? {color: option.color} : undefined}>{option.title}</b>
 
-              {option.pastor && (<><br/>{option.pastor}</>)}
-              <br/>lelkész prédikációi
+              <div>{option.pastor && (<>{option.pastor}<br/></>)}lelkész prédikációi</div>
             </div>
           )
         })}

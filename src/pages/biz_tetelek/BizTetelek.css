@@ -11,7 +11,7 @@
     display: inline-block;
     background-color: #0359b0;
     color: #fff;
-    font-size: 1rem;
+    font-size: 1.2rem;
     font-weight: bold;
     text-decoration: none;
     padding: .55rem 1.1rem;
@@ -33,16 +33,13 @@
 
 .bt-part-title {
     color: brown;
-    font-weight: bold;
-    font-size: 1.05rem;
-    text-transform: uppercase;
-    letter-spacing: .02em;
-    margin-bottom: .15rem;
+    font-size: 1.75rem;
+    margin-bottom: .25rem;
 }
 
 .bt-part-blurb {
-    color: #888;
-    font-size: .95rem;
+    color: #666;
+    font-size: 1.1rem;
     margin-bottom: .6rem;
     text-align: left;
 }
@@ -53,7 +50,7 @@
     border: 1px solid #ebebeb;
     border-radius: 0.6rem;
     box-shadow: 0 2px 8px rgba(3, 89, 176, 0.06);
-    font-size: 1.15rem;
+    font-size: 1.25rem;
     padding: .5rem .75rem;
     text-align: left;
     justify-content: flex-start;
@@ -69,8 +66,8 @@
     text-align: left;
 }
 .bizt-box-teaser {
-    color: #999;
-    font-size: .85rem;
+    color: #666;
+    font-size: 1.05rem;
     margin-top: .1rem;
     text-align: left;
 }

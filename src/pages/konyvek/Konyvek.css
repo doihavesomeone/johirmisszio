@@ -15,23 +15,16 @@
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
 }
 .book-title {
-    font-size: 1.7rem;
-    line-height: 1.2;
-    font-weight: bold;
+    font-size: 2rem;
     color: #0359b0;
 }
 .book-author {
-    margin-top: .2rem;
-    font-size: .95rem;
-    color: #8a8a8a;
-    text-transform: uppercase;
-    letter-spacing: .05em;
+    margin-top: .35rem;
+    font-size: 1.1rem;
+    color: #666;
 }
 .book-author > b {
     color: brown;
-    font-weight: 600;
-    text-transform: none;
-    letter-spacing: normal;
 }
 .book-divider {
     width: 2.5rem;
@@ -43,26 +36,22 @@
     margin: .55rem 0 .6rem;
 }
 .book-description {
-    font-size: 1.1rem;
-    line-height: 1.45;
-    text-align: justify;
+    font-size: 1.2rem;
+    line-height: 1.5;
     color: #262626;
     margin: 0;
 }
 .book-link {
     clear: left;
     margin-top: .8rem;
-    font-weight: 600;
+    font-weight: bold;
     display: inline-block;
-}
-.book-link > .arrow {
-    margin-left: .3rem;
 }
 @media screen and (max-width: 420px) {
     .book-cover {
         width: 90px;
     }
     .book-title {
-        font-size: 1.4rem;
+        font-size: 1.7rem;
     }
 }

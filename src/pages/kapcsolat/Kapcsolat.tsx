@@ -11,7 +11,7 @@ const DIRECTIONS_URL = "https://www.google.com/maps/dir/?api=1&destination=" +
 function ContactLines() {
   return (
     <div className={"contact-lines"}>
-      <div>Cím: <b>1147 Budapest, Ilosvai Selymes utca 110.</b></div>
+      <div>Cím: <b>1147 Budapest, Ilosvai Selymes utca{"\u00a0"}110.</b></div>
       <div>Telefonszám: <a href={"tel:+36202695623"}>+36 20 269 5623</a></div>
       <div>E-mail cím: <a href={"mailto:ddlee@goodnews.or.kr"}>ddlee@goodnews.or.kr</a></div>
     </div>
@@ -38,7 +38,7 @@ export function ContactInfo() {
       <div className={"home-box-title"}>Elérhetőség</div>
       <ContactLines/>
       <ChurchMap/>
-      <Link to={"/kapcsolat"} className={"vaspred-channel-link"}>Nagyobb térkép és útvonaltervezés →</Link>
+      <Link to={"/kapcsolat"} className={"vaspred-channel-link"}>Nagyobb térkép és útvonaltervezés</Link>
     </div>
   )
 }
@@ -56,7 +56,7 @@ function PaxTvBox() {
         />
       </div>
       <div>
-        <div className={"home-box-title"}>Gospel Cafe a Pax TV-n</div>
+        <div className={"home-box-title"}>Gospel Cafe a Pax{"\u00a0"}TV-n</div>
         <div>Hétfő <b>20:00</b></div>
         <div>Szerda <b>16:30</b></div>
       </div>
@@ -73,7 +73,7 @@ function SolaRadioBox() {
         <div>Csütörtök <b>16:05</b></div>
         <div>Vasárnap <b>13:05</b></div>
         <a href={"https://solaradio.hu/"} target={"_blank"} rel={"noreferrer"}
-           className={"vaspred-channel-link"}>Élő adás a Sola Rádió oldalán →</a>
+           className={"vaspred-channel-link"}>Élő adás a Sola Rádió oldalán</a>
       </div>
     </div>
   );

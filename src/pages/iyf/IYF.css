@@ -2,3 +2,8 @@
     clear: both;
     white-space: nowrap;
 }
+@media screen and (max-width: 600px) {
+    .iyf-title {
+        clear: none;
+    }
+}

@@ -22,7 +22,7 @@ export default function Konyvek() {
         title={"Bűnbánat és hit"}
         author={"Ock Soo Park"}
         description={"Isten kegyelmének köszönhetően egy napon rájöttem, hogy a bensőm gonosz. Felismertem, hogy ez " +
-        "az oka annak, hogy gonosz, mocskos, trágár és közönséges vagyok. Felsimertem, hogy nem lehet hitem, " +
+        "az oka annak, hogy gonosz, mocskos, trágár és közönséges vagyok. Felismertem, hogy nem lehet hitem, " +
         "hiszen a bensőm, amiben gonoszság lakozik, még a múltbeli tetteimnél is mocskosabb. „Alapvetően gonosz " +
         "ember vagyok. Nem tudok jót tenni. Mocskos vagyok.” Azóta megtagadom önmagam, nem bízok magamban és " +
         "eldobom a gondolataimat. Így Jézus csodálatos módon a szívembe költözött, az életem tisztává vált, a " +
@@ -32,14 +32,14 @@ export default function Konyvek() {
       />
 
       <Book
-        title={"Hagy el a gondolataidat és térj vissza hozzám"}
+        title={"Hagyd el a gondolataidat és térj vissza hozzám"}
         author={"Cho Seong Hwa"}
         description={"Majdnem minden ember megéli a 70, vagy ha egészséges, akár a 80 évet is. De nagyon sokan úgy " +
         "halnak meg, hogy nem ismerik fel az élet igazi célját és értelmét. Az életüket fájdalmaktól, problémáktól " +
         "és nyomorúságtól kísérve élik, betegségben, megöregedve halnak meg vagy esetleg egy baleset áldozataivá " +
         "válnak. Nem hiábavalóság, ha valaki az egész életét így éli le? Ebben a világban a létező legnagyobb cél " +
         "– Istennel találkozni, Tőle kegyelmet kapni. Nincs annál nagyobb áldás és boldogság, mint amikor az ember " +
-        "sok nehézség árán, találkozik Istennel."}
+        "sok nehézség árán találkozik Istennel."}
         pdfName={"Hagyd_el"}
       />
 
@@ -56,7 +56,7 @@ export default function Konyvek() {
       <Book
         title={"Bennem van, de nem én vagyok"}
         author={"Ock Soo Park"}
-        description={"A gonosz lélek ott trónol a bensőnkben, hogy sötétségbe és kétségégbeesésbe taszítson " +
+        description={"A gonosz lélek ott trónol a bensőnkben, hogy sötétségbe és kétségbeesésbe taszítson " +
         "bennünket. Sokan azért vallanak kudarcot, mert a gonosz lélek irányítja őket. Célja, hogy elrabolja " +
         "az életüket. Könyvemben azt szeretném bemutatni, hogyan működik bennünk ez a bizonyos gonosz lélek. " +
         "Nem tudom pontosan, hány olvasóhoz jut el ez a szándék, de azt kívánom, hogy megismerjék a szív világát " +
@@ -97,7 +97,7 @@ function Book(props: BookProps) {
           rel={"noreferrer"}
           target={"_blank"}
         >
-          A könyv itt olvasható <span className={"arrow"}>→</span>
+          A könyv itt olvasható
         </a>
       </div>
     </div>

@@ -98,13 +98,13 @@ export default function BizTetelek() {
         rel={"noreferrer"}
         target={"_blank"}
       >
-        Kezdd az elején →
+        Kezdd az elején
       </a>
 
       <div className={"bt-parts"}>
         {parts.map((part) => (
           <div className={"bt-part"} key={part.roman}>
-            <div className={"bt-part-title"}>{part.roman} rész · {part.title}</div>
+            <div className={"bt-part-title"}>{part.roman} rész: {part.title}</div>
             <div className={"bt-part-blurb"}>{part.blurb}</div>
             <div className={"bt-list"}>
               {part.items.map((item) => {

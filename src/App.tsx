@@ -76,9 +76,7 @@ function Layout() {
 function SlimAlkalmakBar() {
   return (
     <div className={"slim-alkalmak-bar"}>
-      {alkalmak.map((a, i) => <React.Fragment key={a.nev}>
-        {i > 0 && " · "}<b>{a.nev}</b> {a.nap.toLowerCase()} {a.ido}
-      </React.Fragment>)}
+      {alkalmak.map(a => <span key={a.nev}><b>{a.nev}</b> {a.nap.toLowerCase()} {a.ido}</span>)}
     </div>
   );
 }
@@ -185,11 +183,11 @@ function HomePage() {
             nőttünk, ahol az igehirdetés és az Evangélium hirdetése áll a középpontban. Ha lelki otthonra és
             testvéri szeretetre vágysz, nálunk megtalálod a helyed.
           </p>
-          <Link to={"/rolunk/kikvagyunk"} className={"vaspred-channel-link"}>Bővebben a gyülekezetről →</Link>
+          <Link to={"/rolunk/kikvagyunk"} className={"vaspred-channel-link"}>Bővebben a gyülekezetről</Link>
         </div>
 
         <VideoListBox title={"Vasárnapi prédikáció"} igehirdeto={"Lee Daedoo pásztor"} videos={vasPredVideos}
-                      listId={playlistId.VASPRED} linkLabel={"Több prédikáció a csatornán →"}/>
+                      listId={playlistId.VASPRED} linkLabel={"Több prédikáció a csatornán"}/>
 
         <ContactInfo/>
       </div>
